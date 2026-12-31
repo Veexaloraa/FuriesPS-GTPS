@@ -2312,10 +2312,10 @@
         <i class="fas fa-download"></i> Auto Download
       </label>
       <label class="toggle-switch">
-        <input type="checkbox" id="auto_download_rttex" checked />
+        <input type="checkbox" id="auto_download_rttex" />
         <span class="toggle-slider"></span>
       </label>
-      <span style="font-size:11px; color:var(--text-dim);">(Otomatis download hasil RTTEX → PNG)</span>
+      <span style="font-size:11px; color:var(--text-dim);">(Opsional: download otomatis setelah konversi)</span>
     </div>
 
     <hr style="border-color:rgba(0,255,255,0.06); margin:4px 0;" />
@@ -2364,12 +2364,13 @@
       </div>
       <div class="preview-image-wrap" id="previewImageWrap">
         <canvas id="previewCanvas" style="display:none;"></canvas>
-        <img id="previewImg" src="" alt="Preview" style="display:none; max-width:100%; max-height:300px; border-radius:8px; image-rendering:pixelated;" />
+        <img id="previewImg" src="" alt="Preview" title="Ketuk gambar untuk download" style="display:none; max-width:100%; max-height:300px; border-radius:8px; image-rendering:pixelated; cursor:pointer;" />
         <div id="previewPlaceholder" style="color:var(--text-dim); font-size:13px; padding:20px; text-align:center;">
           <i class="fas fa-image" style="font-size:24px; display:block; margin-bottom:8px;"></i>
           Preview akan muncul di sini
         </div>
       </div>
+      <p style="font-size:12px;color:var(--neon-cyan);text-align:center;margin:10px 0;">✦ Ketuk gambar preview untuk langsung download hasil PNG</p>
       <div class="preview-actions">
         <button class="preview-btn download-preview" id="previewDownloadBtn">
           <i class="fas fa-download"></i> Download
