@@ -170,7 +170,7 @@
       $("previewDownloadBtn").dataset.filename = outputName;
     }
     showPreview({ blob, filename: outputName, width: parsed.width, height: parsed.height, hash: hashBytes(input) });
-    // Hasil menunggu pengguna mengetuk gambar preview untuk diunduh.
+    if ($("auto_download_rttex") && $("auto_download_rttex").checked) downloadBlob(blob, outputName);
     notify("Berhasil: " + parsed.width + " × " + parsed.height + " → PNG");
   }
   async function convertPNG(file) {
