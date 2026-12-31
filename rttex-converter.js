@@ -145,6 +145,8 @@
     if (img) {
       img.src = currentObjectUrl;
       img.style.display = "block";
+      img.style.cursor = "pointer";
+      img.title = "Ketuk gambar untuk download";
     }
     if (placeholder) placeholder.style.display = "none";
     if (container) container.classList.add("active");
@@ -168,7 +170,7 @@
       $("previewDownloadBtn").dataset.filename = outputName;
     }
     showPreview({ blob, filename: outputName, width: parsed.width, height: parsed.height, hash: hashBytes(input) });
-    if ($("auto_download_rttex") && $("auto_download_rttex").checked) downloadBlob(blob, outputName);
+    // Hasil menunggu pengguna mengetuk gambar preview untuk diunduh.
     notify("Berhasil: " + parsed.width + " × " + parsed.height + " → PNG");
   }
   async function convertPNG(file) {
@@ -324,6 +326,9 @@
     $("png_to_rttex")?.addEventListener("click", () =>
       chooseFile("image/png,image/jpeg,image/webp,image/bmp", convertPNG));
     $("previewCloseBtn")?.addEventListener("click", closePreview);
+    $("previewImg")?.addEventListener("click", () => {
+      if (currentBlob) downloadBlob(currentBlob, currentFilename || "texture.png");
+    });
     $("previewDownloadBtn")?.addEventListener("click", () => {
       const button = $("previewDownloadBtn");
       if (button && button.dataset.kind === "rttex" && rttexDownloadUrl) {
