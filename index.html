@@ -1775,6 +1775,27 @@
       color: var(--text-primary);
     }
 
+    .rttex-dropzone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px;
+      border: 1px dashed rgba(0, 240, 255, 0.35);
+      border-radius: 14px;
+      background: rgba(0, 240, 255, 0.035);
+      color: var(--text-dim);
+      text-align: center;
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+    .rttex-dropzone.drag-over {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.12);
+    }
+
     .rttex-preview-container .preview-image-wrap {
       display: flex;
       justify-content: center;
@@ -2281,7 +2302,7 @@
           <!-- RTTEX CONVERTER TOOL -->
 <div class="info-card">
   <h2><i class="fas fa-file-image" style="color:var(--neon-cyan);"></i> RTTEX Converter</h2>
-  <p>Konversi file RTTEX (Growtopia texture) ke PNG dan sebaliknya. Hasil langsung terlihat setelah upload.</p>
+  <p>Konversi file RTTEX (Growtopia texture) ke PNG dan sebaliknya. Hasil langsung terlihat setelah upload. Semua proses berjalan lokal di browser; file tidak diunggah ke server.</p>
 
   <div style="display:flex; flex-direction:column; gap:16px;">
 
@@ -2323,6 +2344,11 @@
       <button id="png_to_rttex" class="tool-btn" style="padding:10px 24px; font-size:13px;">
         <i class="fas fa-folder-open"></i> Browse Image
       </button>
+    </div>
+
+    <div class="rttex-dropzone" id="rttexDropZone">
+      <i class="fas fa-cloud-upload-alt" style="font-size:22px;color:var(--neon-cyan);"></i>
+      <span>Seret file <strong>.rttex</strong> atau gambar ke sini untuk konversi cepat</span>
     </div>
 
     <!-- PREVIEW CONTAINER -->
