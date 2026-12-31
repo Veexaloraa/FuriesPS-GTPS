@@ -105,16 +105,17 @@
     canvas.height = height;
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) throw new Error("Browser tidak mendukung Canvas 2D.");
-    const imageData = new ImageData(rgba, width, height);
+    let pixels = rgba;
     if (flipY) {
-      ctx.save();
-      ctx.translate(0, height);
-      ctx.scale(1, -1);
-      ctx.putImageData(imageData, 0, 0);
-      ctx.restore();
-    } else {
-      ctx.putImageData(imageData, 0, 0);
+      pixels = new Uint8ClampedArray(rgba.length);
+      const rowBytes = width * 4;
+      for (let y = 0; y < height; y++) {
+        const sourceStart = y * rowBytes;
+        const targetStart = (height - 1 - y) * rowBytes;
+        pixels.set(rgba.subarray(sourceStart, sourceStart + rowBytes), targetStart);
+      }
     }
+    ctx.putImageData(new ImageData(pixels, width, height), 0, 0);
     return canvas;
   }
   function canvasToBlob(canvas, type) {
@@ -187,6 +188,13 @@
           !Number.isSafeInteger(pixelCount) || pixelCount > MAX_PIXELS) {
         throw new Error("Ukuran gambar melewati batas " + MAX_DIMENSION + " × " + MAX_DIMENSION + ".");
       }
+      const previewCanvas = document.createElement("canvas");
+      previewCanvas.width = width;
+      previewCanvas.height = height;
+      const previewCtx = previewCanvas.getContext("2d");
+      if (!previewCtx) throw new Error("Browser tidak mendukung Canvas 2D.");
+      previewCtx.drawImage(image, 0, 0, width, height);
+
       const canvas = document.createElement("canvas");
       canvas.width = width;
       canvas.height = height;
@@ -227,7 +235,7 @@
       packed.set(compressed, 32);
       const outputName = file.name.replace(/\.(png|jpe?g|webp|bmp)$/i, "") + ".rttex";
       const textureBlob = new Blob([packed], { type: "application/octet-stream" });
-      const previewBlob = await canvasToBlob(canvas, "image/png");
+      const previewBlob = await canvasToBlob(previewCanvas, "image/png");
       if (rttexDownloadUrl) URL.revokeObjectURL(rttexDownloadUrl);
       rttexDownloadUrl = URL.createObjectURL(textureBlob);
       showPreview({
