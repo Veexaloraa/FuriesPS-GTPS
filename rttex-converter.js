@@ -291,30 +291,31 @@
     currentFilename = "";
   }
   function bindDropTarget() {
-    const target = $("previewImageWrap");
-    if (!target) return;
-    target.addEventListener("dragover", (event) => {
-      event.preventDefault();
-      target.classList.add("drag-over");
-    });
-    target.addEventListener("dragleave", () => target.classList.remove("drag-over"));
-    target.addEventListener("drop", async (event) => {
-      event.preventDefault();
-      target.classList.remove("drag-over");
-      const file = event.dataTransfer && event.dataTransfer.files[0];
-      if (!file) return;
-      try {
-        const head = new Uint8Array(await file.slice(0, 6).arrayBuffer());
-        if (/\.rttex(?:2)?$/i.test(file.name) || bytesToText(head, 0, 6) === "RTPACK" ||
-            bytesToText(head, 0, 6) === "RTTXTR") {
-          await convertRTTEX(file);
-        } else {
-          await convertPNG(file);
+    const targets = [$("rttexDropZone"), $("previewImageWrap")].filter(Boolean);
+    targets.forEach((target) => {
+      target.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        target.classList.add("drag-over");
+      });
+      target.addEventListener("dragleave", () => target.classList.remove("drag-over"));
+      target.addEventListener("drop", async (event) => {
+        event.preventDefault();
+        target.classList.remove("drag-over");
+        const file = event.dataTransfer && event.dataTransfer.files[0];
+        if (!file) return;
+        try {
+          const head = new Uint8Array(await file.slice(0, 6).arrayBuffer());
+          if (/\.rttex(?:2)?$/i.test(file.name) || bytesToText(head, 0, 6) === "RTPACK" ||
+              bytesToText(head, 0, 6) === "RTTXTR") {
+            await convertRTTEX(file);
+          } else {
+            await convertPNG(file);
+          }
+        } catch (error) {
+          console.error("[FuriesPS RTTEX]", error);
+          notify(error && error.message ? error.message : "Konversi gagal.");
         }
-      } catch (error) {
-        console.error("[FuriesPS RTTEX]", error);
-        notify(error && error.message ? error.message : "Konversi gagal.");
-      }
+      });
     });
   }
   document.addEventListener("DOMContentLoaded", () => {
