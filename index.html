@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>FuriesPS · Cyber Panel</title>
-  <link href="https://fonts.cdnfonts.com/css/grobold" rel="stylesheet" />
+  <title>FuriesPS · Royal Gold Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
   </script>
@@ -16,21 +16,21 @@
     }
 
     :root {
-      --bg-primary: #0a0a0f;
+      --bg-primary: #100d08;
       --bg-card: rgba(12, 12, 24, 0.65);
-      --border-glow: rgba(0, 255, 255, 0.25);
-      --neon-cyan: #00f0ff;
-      --neon-pink: #ff2d95;
-      --neon-purple: #b026ff;
-      --neon-yellow: #ffe600;
+      --border-glow: rgba(212, 175, 55, 0.25);
+      --neon-cyan: #d4af37;
+      --neon-pink: #f0d27a;
+      --neon-purple: #9a7628;
+      --neon-yellow: #f0d27a;
       --text-primary: #eef5ff;
       --text-dim: #8b9bb5;
-      --shadow-glow: 0 0 25px rgba(0, 240, 255, 0.15);
+      --shadow-glow: 0 0 25px rgba(212, 175, 55, 0.15);
       --font-grobold: 'Grobold', 'Arial Black', sans-serif;
     }
 
     body {
-      font-family: var(--font-grobold);
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
       background: var(--bg-primary);
       color: var(--text-primary);
       min-height: 100vh;
@@ -47,8 +47,8 @@
       position: fixed;
       inset: 0;
       background:
-        linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px);
+        linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.02) 1px, transparent 1px);
       background-size: 60px 60px;
       pointer-events: none;
       z-index: 0;
@@ -58,10 +58,10 @@
       position: fixed;
       inset: 0;
       background: repeating-linear-gradient(0deg,
-          rgba(0, 255, 255, 0.02) 0px,
-          rgba(0, 255, 255, 0) 4px,
-          rgba(0, 255, 255, 0.01) 8px,
-          rgba(0, 255, 255, 0) 12px);
+          rgba(212, 175, 55, 0.02) 0px,
+          rgba(212, 175, 55, 0) 4px,
+          rgba(212, 175, 55, 0.01) 8px,
+          rgba(212, 175, 55, 0) 12px);
       pointer-events: none;
       z-index: 1;
       animation: scanMove 12s linear infinite;
@@ -91,14 +91,14 @@
       height: 500px;
       top: -10%;
       left: -5%;
-      background: radial-gradient(circle, rgba(0, 240, 255, 0.2), transparent 70%);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent 70%);
     }
     .orb2 {
       width: 600px;
       height: 600px;
       bottom: -20%;
       right: -10%;
-      background: radial-gradient(circle, rgba(255, 45, 149, 0.18), transparent 70%);
+      background: radial-gradient(circle, rgba(240, 210, 122, 0.18), transparent 70%);
       animation-delay: -5s;
     }
     .orb3 {
@@ -106,7 +106,7 @@
       height: 400px;
       top: 40%;
       left: 50%;
-      background: radial-gradient(circle, rgba(176, 38, 255, 0.15), transparent 70%);
+      background: radial-gradient(circle, rgba(154, 118, 40, 0.15), transparent 70%);
       animation-delay: -10s;
     }
 
@@ -146,7 +146,7 @@
       padding: 14px 32px;
       background: rgba(8, 8, 20, 0.6);
       backdrop-filter: blur(16px) saturate(180%);
-      border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
       box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
       position: sticky;
       top: 0;
@@ -171,14 +171,14 @@
       width: 48px;
       border-radius: 50%;
       border: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
       object-fit: cover;
       transition: all 0.3s ease;
     }
 
     .logo-img:hover {
       transform: scale(0.98);
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.7);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.7);
     }
 
     .brand-text {
@@ -190,7 +190,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      text-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
     }
 
     .topbar-right {
@@ -202,8 +202,8 @@
     .burger-btn {
       width: 44px;
       height: 44px;
-      background: rgba(0, 240, 255, 0.06);
-      border: 1px solid rgba(0, 240, 255, 0.2);
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.2);
       border-radius: 12px;
       display: flex;
       flex-direction: column;
@@ -216,9 +216,9 @@
     }
 
     .burger-btn:hover {
-      background: rgba(0, 240, 255, 0.12);
+      background: rgba(212, 175, 55, 0.12);
       border-color: var(--neon-cyan);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
     }
 
     .burger-line {
@@ -227,7 +227,7 @@
       background: var(--neon-cyan);
       border-radius: 4px;
       transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-      box-shadow: 0 0 6px rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 6px rgba(212, 175, 55, 0.3);
     }
 
     .burger-btn.open .burger-line:nth-child(1) {
@@ -248,9 +248,9 @@
       width: 280px;
       background: rgba(8, 8, 24, 0.85);
       backdrop-filter: blur(24px) saturate(200%);
-      border: 1px solid rgba(0, 255, 255, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.2);
       border-radius: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 240, 255, 0.05);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(212, 175, 55, 0.05);
       z-index: 200;
       transform: translateY(-12px) scale(0.96);
       opacity: 0;
@@ -267,7 +267,7 @@
 
     .burger-menu-header {
       padding: 18px 22px 12px;
-      border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
     }
 
     .burger-menu-user {
@@ -276,7 +276,7 @@
       font-weight: 700;
       letter-spacing: 0.5px;
       color: var(--neon-cyan);
-      text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
     }
 
     .burger-menu-sub {
@@ -309,19 +309,23 @@
     }
 
     .burger-nav-item:hover {
-      background: rgba(0, 240, 255, 0.06);
+      background: rgba(212, 175, 55, 0.06);
       color: var(--text-primary);
       border-left-color: var(--neon-cyan);
-      box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.02);
+      box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.02);
     }
 
     .burger-nav-item.active {
-      background: rgba(0, 240, 255, 0.08);
+      background: rgba(212, 175, 55, 0.08);
       color: var(--neon-cyan);
       border-left-color: var(--neon-cyan);
-      box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.04);
+      box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.04);
     }
 
+    .mini-games-submenu{display:none;margin:0 0 5px 20px;padding-left:8px;border-left:1px solid rgba(212,175,55,.25)}
+    .mini-games-submenu.open{display:block}
+    .mini-game-child{padding:10px 12px;font-size:13px}
+    #nav-minigames.active{color:var(--neon-cyan);background:rgba(212,175,55,.08)}
     .burger-nav-item .nav-icon {
       width: 28px;
       height: 28px;
@@ -376,7 +380,7 @@
     .glass-card {
       background: var(--bg-card);
       backdrop-filter: blur(12px) saturate(180%);
-      border: 1px solid rgba(0, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.08);
       border-radius: 24px;
       padding: 28px 24px;
       box-shadow: var(--shadow-glow), 0 8px 32px rgba(0, 0, 0, 0.5);
@@ -393,7 +397,7 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle at 30% 40%, rgba(0, 240, 255, 0.02), transparent 60%);
+      background: radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.02), transparent 60%);
       pointer-events: none;
       animation: cardGlow 12s ease-in-out infinite alternate;
     }
@@ -408,8 +412,8 @@
     }
 
     .glass-card:hover {
-      border-color: rgba(0, 255, 255, 0.15);
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.06), 0 8px 32px rgba(0, 0, 0, 0.6);
+      border-color: rgba(212, 175, 55, 0.15);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.06), 0 8px 32px rgba(0, 0, 0, 0.6);
     }
 
     .glass-card h2 {
@@ -422,7 +426,7 @@
       align-items: center;
       gap: 12px;
       color: var(--neon-cyan);
-      text-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
       position: relative;
       z-index: 2;
     }
@@ -516,7 +520,7 @@
     .dash-header-left i {
       font-size: 28px;
       color: var(--neon-cyan);
-      text-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
     }
 
     .dash-header-info h1 {
@@ -539,15 +543,15 @@
     }
 
     .badge-id {
-      background: rgba(0, 240, 255, 0.08);
-      border: 1px solid rgba(0, 240, 255, 0.15);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.15);
       border-radius: 40px;
       padding: 4px 16px;
       font-size: 11px;
       font-family: var(--font-grobold);
       color: var(--neon-cyan);
       letter-spacing: 0.3px;
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.05);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.05);
     }
 
     .badge-ip {
@@ -573,15 +577,15 @@
     }
 
     .status-online {
-      background: rgba(0, 240, 255, 0.08);
-      border-color: rgba(0, 240, 255, 0.2);
+      background: rgba(212, 175, 55, 0.08);
+      border-color: rgba(212, 175, 55, 0.2);
       color: var(--neon-cyan);
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.05);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.05);
     }
 
     .status-offline {
-      background: rgba(255, 45, 149, 0.08);
-      border-color: rgba(255, 45, 149, 0.2);
+      background: rgba(240, 210, 122, 0.08);
+      border-color: rgba(240, 210, 122, 0.2);
       color: var(--neon-pink);
     }
 
@@ -623,7 +627,7 @@
       color: var(--text-dim);
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px solid rgba(0, 255, 255, 0.05);
+      border-top: 1px solid rgba(212, 175, 55, 0.05);
       position: relative;
       z-index: 2;
       font-family: var(--font-grobold);
@@ -639,7 +643,7 @@
     .metric-box {
       background: rgba(12, 12, 24, 0.5);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(0, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.06);
       border-radius: 20px;
       padding: 20px 14px;
       text-align: center;
@@ -650,10 +654,10 @@
     }
 
     .metric-box:hover {
-      border-color: rgba(0, 255, 255, 0.15);
-      background: rgba(0, 240, 255, 0.04);
+      border-color: rgba(212, 175, 55, 0.15);
+      background: rgba(212, 175, 55, 0.04);
       transform: translateY(-2px);
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.04);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.04);
     }
 
     .metric-box i {
@@ -661,7 +665,7 @@
       margin-bottom: 8px;
       display: block;
       color: var(--neon-cyan);
-      text-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
       position: relative;
       z-index: 2;
     }
@@ -691,7 +695,7 @@
     }
 
     .metric-value.cpu {
-      background: linear-gradient(135deg, #ffe600, #ff8c00);
+      background: linear-gradient(135deg, #f0d27a, #ff8c00);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -751,8 +755,8 @@
     }
 
     .progress-fill.cpu {
-      background: linear-gradient(90deg, #ff8c00, #ffe600);
-      color: #ffe600;
+      background: linear-gradient(90deg, #ff8c00, #f0d27a);
+      color: #f0d27a;
     }
     .progress-fill.ram {
       background: linear-gradient(90deg, #3b82f6, #60a5fa);
@@ -774,7 +778,7 @@
     .cat-box {
       background: rgba(12, 12, 24, 0.4);
       backdrop-filter: blur(4px);
-      border: 1px solid rgba(0, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.04);
       border-radius: 18px;
       padding: 18px 10px;
       text-align: center;
@@ -782,8 +786,8 @@
     }
 
     .cat-box:hover {
-      border-color: rgba(0, 255, 255, 0.12);
-      background: rgba(0, 240, 255, 0.03);
+      border-color: rgba(212, 175, 55, 0.12);
+      background: rgba(212, 175, 55, 0.03);
     }
 
     .cat-tag {
@@ -799,14 +803,14 @@
     }
 
     .tag-starts {
-      background: rgba(0, 255, 255, 0.06);
+      background: rgba(212, 175, 55, 0.06);
       color: var(--neon-cyan);
-      border-color: rgba(0, 255, 255, 0.1);
+      border-color: rgba(212, 175, 55, 0.1);
     }
     .tag-bfg {
-      background: rgba(176, 38, 255, 0.08);
+      background: rgba(154, 118, 40, 0.08);
       color: var(--neon-purple);
-      border-color: rgba(176, 38, 255, 0.15);
+      border-color: rgba(154, 118, 40, 0.15);
     }
     .tag-shop {
       background: rgba(255, 230, 0, 0.06);
@@ -873,7 +877,7 @@
     .world-stat-pill {
       background: rgba(12, 12, 24, 0.4);
       backdrop-filter: blur(4px);
-      border: 1px solid rgba(0, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.04);
       border-radius: 60px;
       padding: 6px 18px;
       font-size: 11px;
@@ -899,7 +903,7 @@
     .world-card {
       background: rgba(12, 12, 24, 0.3);
       backdrop-filter: blur(4px);
-      border: 1px solid rgba(0, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.04);
       border-radius: 16px;
       padding: 12px 8px;
       text-align: center;
@@ -908,9 +912,9 @@
     }
 
     .world-card:hover {
-      border-color: rgba(0, 255, 255, 0.15);
-      background: rgba(0, 240, 255, 0.04);
-      box-shadow: 0 0 25px rgba(0, 240, 255, 0.02);
+      border-color: rgba(212, 175, 55, 0.15);
+      background: rgba(212, 175, 55, 0.04);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.02);
       transform: translateY(-2px);
     }
 
@@ -993,7 +997,7 @@
     .info-card {
       background: var(--bg-card);
       backdrop-filter: blur(12px) saturate(180%);
-      border: 1px solid rgba(0, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.06);
       border-radius: 24px;
       padding: 34px 30px;
       box-shadow: var(--shadow-glow);
@@ -1008,7 +1012,7 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle at 70% 30%, rgba(176, 38, 255, 0.03), transparent 60%);
+      background: radial-gradient(circle at 70% 30%, rgba(154, 118, 40, 0.03), transparent 60%);
       pointer-events: none;
       animation: cardGlow2 15s ease-in-out infinite alternate;
     }
@@ -1047,14 +1051,14 @@
     }
 
     .info-highlight {
-      background: rgba(0, 240, 255, 0.04);
+      background: rgba(212, 175, 55, 0.04);
       border-left: 3px solid var(--neon-cyan);
       padding: 16px 20px;
       border-radius: 16px;
       font-size: 14px;
       color: var(--text-primary);
       margin-bottom: 20px;
-      box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.02);
+      box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.02);
       position: relative;
       z-index: 2;
       font-family: var(--font-grobold);
@@ -1063,7 +1067,7 @@
     .host-section {
       background: var(--bg-card);
       backdrop-filter: blur(12px) saturate(180%);
-      border: 1px solid rgba(0, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.06);
       border-radius: 24px;
       padding: 28px 24px;
       margin-bottom: 28px;
@@ -1079,7 +1083,7 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle at 20% 80%, rgba(0, 240, 255, 0.02), transparent 60%);
+      background: radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.02), transparent 60%);
       pointer-events: none;
       animation: cardGlow 14s ease-in-out infinite alternate;
     }
@@ -1088,7 +1092,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      border-bottom: 1px solid rgba(0, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.04);
       padding-bottom: 16px;
       margin-bottom: 20px;
       position: relative;
@@ -1098,7 +1102,7 @@
     .host-header i {
       font-size: 26px;
       color: var(--neon-cyan);
-      text-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
     }
 
     .host-header h2 {
@@ -1125,8 +1129,8 @@
     }
 
     .host-item:hover {
-      border-color: rgba(0, 255, 255, 0.08);
-      background: rgba(0, 240, 255, 0.02);
+      border-color: rgba(212, 175, 55, 0.08);
+      background: rgba(212, 175, 55, 0.02);
     }
 
     .host-info {
@@ -1167,8 +1171,8 @@
     }
 
     .copy-btn {
-      background: rgba(0, 240, 255, 0.04);
-      border: 1px solid rgba(0, 240, 255, 0.08);
+      background: rgba(212, 175, 55, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.08);
       padding: 6px 16px;
       border-radius: 40px;
       font-size: 12px;
@@ -1183,15 +1187,15 @@
     }
 
     .copy-btn:hover {
-      background: rgba(0, 240, 255, 0.08);
+      background: rgba(212, 175, 55, 0.08);
       color: var(--neon-cyan);
       border-color: var(--neon-cyan);
-      box-shadow: 0 0 25px rgba(0, 240, 255, 0.04);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.04);
     }
 
     .download-btn {
-      background: rgba(0, 240, 255, 0.04);
-      border: 1px solid rgba(0, 240, 255, 0.08);
+      background: rgba(212, 175, 55, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.08);
       padding: 6px;
       border-radius: 40px;
       color: var(--text-dim);
@@ -1206,13 +1210,13 @@
     }
 
     .download-btn:hover {
-      background: rgba(0, 240, 255, 0.08);
+      background: rgba(212, 175, 55, 0.08);
       color: var(--neon-cyan);
       border-color: var(--neon-cyan);
     }
 
     .helper-note {
-      background: rgba(0, 240, 255, 0.04);
+      background: rgba(212, 175, 55, 0.04);
       border-left: 3px solid var(--neon-cyan);
       padding: 14px 20px;
       border-radius: 16px;
@@ -1236,8 +1240,8 @@
     }
 
     .how-card:hover {
-      border-color: rgba(0, 255, 255, 0.06);
-      background: rgba(0, 240, 255, 0.02);
+      border-color: rgba(212, 175, 55, 0.06);
+      background: rgba(212, 175, 55, 0.02);
     }
 
     .how-card h3 {
@@ -1284,8 +1288,8 @@
     }
 
     .inline-copy {
-      background: rgba(0, 240, 255, 0.04);
-      border: 1px solid rgba(0, 240, 255, 0.06);
+      background: rgba(212, 175, 55, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.06);
       border-radius: 30px;
       padding: 2px 12px;
       font-size: 11px;
@@ -1301,7 +1305,7 @@
     }
 
     .inline-copy:hover {
-      background: rgba(0, 240, 255, 0.08);
+      background: rgba(212, 175, 55, 0.08);
       color: var(--neon-cyan);
       border-color: var(--neon-cyan);
     }
@@ -1381,7 +1385,7 @@
       min-width: 220px;
       background: rgba(12, 12, 24, 0.4);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(0, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.06);
       border-radius: 60px;
       padding: 14px 22px;
       font-size: 15px;
@@ -1397,7 +1401,7 @@
 
     .search-input:focus {
       border-color: var(--neon-cyan);
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.05);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.05);
     }
 
     .search-btn {
@@ -1407,7 +1411,7 @@
       padding: 14px 32px;
       font-weight: 700;
       font-size: 15px;
-      color: #0a0a0f;
+      color: #100d08;
       cursor: pointer;
       transition: all 0.25s;
       display: flex;
@@ -1415,12 +1419,12 @@
       gap: 10px;
       font-family: var(--font-grobold);
       letter-spacing: 0.3px;
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
     }
 
     .search-btn:hover {
       transform: scale(1.02);
-      box-shadow: 0 0 50px rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 50px rgba(212, 175, 55, 0.2);
       filter: brightness(1.1);
     }
 
@@ -1436,22 +1440,22 @@
       transition: all 0.25s;
       font-family: var(--font-grobold);
       letter-spacing: 0.3px;
-      box-shadow: 0 0 30px rgba(176, 38, 255, 0.15);
+      box-shadow: 0 0 30px rgba(154, 118, 40, 0.15);
     }
 
     .tool-btn:hover {
       transform: scale(1.02);
-      box-shadow: 0 0 50px rgba(176, 38, 255, 0.25);
+      box-shadow: 0 0 50px rgba(154, 118, 40, 0.25);
       filter: brightness(1.1);
     }
 
     .tool-btn.secondary {
       background: linear-gradient(135deg, var(--neon-cyan), #0088aa);
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
     }
 
     .tool-btn.secondary:hover {
-      box-shadow: 0 0 50px rgba(0, 240, 255, 0.25);
+      box-shadow: 0 0 50px rgba(212, 175, 55, 0.25);
     }
 
     .tool-btn:disabled {
@@ -1505,7 +1509,7 @@
       border-radius: 50%;
       background: var(--neon-cyan);
       cursor: pointer;
-      box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
     }
 
     .rgba-slider-row input[type="range"]::-moz-range-thumb {
@@ -1515,7 +1519,7 @@
       background: var(--neon-cyan);
       cursor: pointer;
       border: none;
-      box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
     }
 
     .rgba-slider-row .slider-value {
@@ -1540,7 +1544,7 @@
       width: 50px;
       height: 50px;
       border-radius: 12px;
-      border: 2px solid rgba(0, 255, 255, 0.15);
+      border: 2px solid rgba(212, 175, 55, 0.15);
       flex-shrink: 0;
     }
 
@@ -1580,7 +1584,7 @@
     .rgba-presets .preset-btn:hover {
       transform: scale(1.15);
       border-color: var(--neon-cyan);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
     }
 
     .rgba-output {
@@ -1620,7 +1624,7 @@
       border-radius: 16px;
       overflow: hidden;
       background: rgba(12, 12, 24, 0.4);
-      border: 1px solid rgba(0, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.04);
       max-width: 100%;
       box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
     }
@@ -1648,8 +1652,8 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(0, 240, 255, 0.04);
-      border: 1px solid rgba(0, 240, 255, 0.08);
+      background: rgba(212, 175, 55, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.08);
       border-radius: 60px;
       padding: 12px 28px;
       font-weight: 600;
@@ -1660,9 +1664,9 @@
     }
 
     .download-item-btn:hover {
-      background: rgba(0, 240, 255, 0.08);
+      background: rgba(212, 175, 55, 0.08);
       border-color: var(--neon-cyan);
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.04);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.04);
     }
 
     .toast-simple {
@@ -1672,13 +1676,13 @@
       transform: translateX(-50%) translateY(80px);
       background: rgba(8, 8, 24, 0.85);
       backdrop-filter: blur(24px);
-      border: 1px solid rgba(0, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.1);
       border-radius: 60px;
       padding: 12px 30px;
       font-size: 13px;
       font-weight: 500;
       color: var(--text-primary);
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 240, 255, 0.03);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(212, 175, 55, 0.03);
       z-index: 999;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       opacity: 0;
@@ -1747,7 +1751,7 @@
       padding: 16px;
       background: rgba(12, 12, 24, 0.3);
       border-radius: 16px;
-      border: 1px solid rgba(0, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.06);
       display: none;
     }
 
@@ -1781,9 +1785,9 @@
       justify-content: center;
       gap: 12px;
       padding: 18px;
-      border: 1px dashed rgba(0, 240, 255, 0.35);
+      border: 1px dashed rgba(212, 175, 55, 0.35);
       border-radius: 14px;
-      background: rgba(0, 240, 255, 0.035);
+      background: rgba(212, 175, 55, 0.035);
       color: var(--text-dim);
       text-align: center;
       font-size: 12px;
@@ -1791,9 +1795,9 @@
     }
     .rttex-dropzone.drag-over {
       border-color: var(--neon-cyan);
-      background: rgba(0, 240, 255, 0.12);
+      background: rgba(212, 175, 55, 0.12);
       color: var(--neon-cyan);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.12);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.12);
     }
 
     .rttex-preview-container .preview-image-wrap {
@@ -1836,24 +1840,24 @@
     }
 
     .rttex-preview-container .preview-actions .preview-btn.download-preview {
-      background: rgba(0, 240, 255, 0.1);
+      background: rgba(212, 175, 55, 0.1);
       color: var(--neon-cyan);
-      border: 1px solid rgba(0, 240, 255, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.15);
     }
 
     .rttex-preview-container .preview-actions .preview-btn.download-preview:hover {
-      background: rgba(0, 240, 255, 0.2);
+      background: rgba(212, 175, 55, 0.2);
       border-color: var(--neon-cyan);
     }
 
     .rttex-preview-container .preview-actions .preview-btn.close-preview {
-      background: rgba(255, 45, 149, 0.1);
+      background: rgba(240, 210, 122, 0.1);
       color: var(--neon-pink);
-      border: 1px solid rgba(255, 45, 149, 0.15);
+      border: 1px solid rgba(240, 210, 122, 0.15);
     }
 
     .rttex-preview-container .preview-actions .preview-btn.close-preview:hover {
-      background: rgba(255, 45, 149, 0.2);
+      background: rgba(240, 210, 122, 0.2);
       border-color: var(--neon-pink);
     }
 
@@ -2053,6 +2057,53 @@
         font-size: 18px;
       }
     }
+  
+    /* ROYAL GOLD THEME */
+    body::before, .scanline { display: none !important; }
+    body { background: radial-gradient(ellipse at top, #211a0b 0%, #100d08 48%, #090806 100%); }
+    .glow-orb { opacity: .12; filter: blur(120px); }
+    .orb1 { background: radial-gradient(circle, rgba(212,175,55,.28), transparent 70%); }
+    .orb2 { background: radial-gradient(circle, rgba(154,118,40,.18), transparent 70%); }
+    .orb3 { background: radial-gradient(circle, rgba(240,210,122,.12), transparent 70%); }
+    .topbar { background: rgba(15,12,7,.94); border-bottom: 1px solid rgba(212,175,55,.32); }
+    .glass-card, .metric-box, .cat-box { background: linear-gradient(145deg, rgba(34,27,13,.88), rgba(15,13,9,.94)); border-color: rgba(212,175,55,.18); }
+    .glass-card::before { background: radial-gradient(circle at 30% 40%, rgba(212,175,55,.07), transparent 60%); }
+    .glass-card:hover, .metric-box:hover { border-color: rgba(212,175,55,.48); box-shadow: 0 12px 36px rgba(0,0,0,.48), 0 0 22px rgba(212,175,55,.08); }
+    .brand-text, .dash-header-info h1, .metric-value { background-image: linear-gradient(135deg,#fff4c2,#d4af37 55%,#8e6b1d); }
+    .burger-menu { background: rgba(19,15,8,.98); border-color: rgba(212,175,55,.32); }
+    .burger-nav-item:hover, .burger-nav-item.active { background: rgba(212,175,55,.10); }
+    .badge-id, .status-online { background: rgba(212,175,55,.10); border-color: rgba(212,175,55,.35); }
+    .status-online, .badge-id, .burger-menu-user, .glass-card h2, .metric-box i { color: #e4c66a; }
+    .pulse-dot { background: #d4af37; box-shadow: 0 0 16px #d4af37; }
+    .progress-bar { background: rgba(255,255,255,.07); }
+    .progress-fill.cpu, .progress-fill.ram, .progress-fill.storage { background: linear-gradient(90deg,#80601a,#e4c66a); color: #e4c66a; }
+    .metric-value.cpu, .metric-value.ram, .metric-value.storage { background-image: linear-gradient(135deg,#fff0b0,#c69b32); }
+    .glitch::before, .glitch::after { animation: none; }
+    .glitch::before { color: #a27a24; }
+    .glitch::after { color: #e4c66a; }
+    .burger-btn { background: rgba(212,175,55,.08); border-color: rgba(212,175,55,.3); }
+    .burger-line { background: #d4af37; box-shadow: none; }
+
+
+    /* SURGERY SIMULATOR */
+    .surg-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px;position:relative;z-index:2}
+    .surg-patient{background:linear-gradient(145deg,rgba(35,25,15,.92),rgba(10,10,18,.95));border:1px solid rgba(212,175,55,.2);border-radius:20px;padding:20px;min-height:260px}
+    .surg-vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+    .surg-vital{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px;text-align:center}
+    .surg-vital b{display:block;color:var(--neon-cyan);font-size:20px;margin-top:5px}
+    .surg-meter{height:9px;background:rgba(255,255,255,.08);border-radius:20px;overflow:hidden;margin-top:7px}
+    .surg-meter span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#d4af37,#f0d27a);transition:width .25s}
+    .surg-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+    .surg-tool{border:1px solid rgba(212,175,55,.22);background:rgba(212,175,55,.06);color:var(--text-primary);border-radius:12px;padding:12px 7px;cursor:pointer;font:600 12px Inter,sans-serif;min-height:62px}
+    .surg-tool img{display:block;width:36px;height:36px;object-fit:contain;image-rendering:pixelated;margin:0 auto 6px}.surg-tool span{display:block}
+    .surg-tool:disabled{opacity:.35;cursor:not-allowed}
+    .surg-log{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px;min-height:120px;max-height:190px;overflow:auto;font-size:12px;color:var(--text-dim);line-height:1.7}
+    .surg-log .good{color:#7ee0a0}.surg-log .bad{color:#ff8585}
+    .surg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .surg-mainbtn{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(135deg,#b78b24,#f0d27a);color:#211707;font-weight:800;cursor:pointer}
+    .surg-mainbtn.secondary{background:rgba(255,255,255,.08);color:var(--text-primary);border:1px solid rgba(255,255,255,.12)}
+    @media(max-width:720px){.surg-layout{grid-template-columns:1fr}.surg-tools{grid-template-columns:repeat(2,1fr)}.surg-vitals{gap:6px}.surg-vital{padding:9px 4px}}
+
   </style>
 </head>
 <body oncontextmenu="return false">
@@ -2066,9 +2117,7 @@
     <!-- TOPBAR -->
     <div class="topbar">
       <div class="topbar-left">
-        <div class="logo-container" id="logoHomeBtn">
-          <img class="logo-img" src="https://github.com/Diablo109-afk/FuriesPS/blob/main/20260515_084619.jpg?raw=true" alt="FuriesPS" />
-          <span class="brand-text glitch" data-text="FURIESPS">FURIES<span style="color:var(--neon-pink);">PS</span></span>
+        <div class="logo-container" id="logoHomeBtn"><img class="logo-img" src="https://github.com/Diablo109-afk/FuriesPS/blob/main/20260515_084619.jpg?raw=true" alt="FuriesPS" />          <span class="brand-text glitch" data-text="FURIESPS">FURIES<span style="color:var(--neon-pink);">PS</span></span>
         </div>
       </div>
       <div class="topbar-right">
@@ -2093,7 +2142,12 @@
         <div class="burger-nav-item" id="nav-host" onclick="navTo('host')"><span class="nav-icon"><i class="fas fa-plug"></i></span><span>Host</span></div>
         <div class="burger-nav-item" id="nav-howtoplay" onclick="navTo('howtoplay')"><span class="nav-icon"><i class="fas fa-gamepad"></i></span><span>How to Play</span></div>
         <div class="burger-nav-item" id="nav-search" onclick="navTo('search')"><span class="nav-icon"><i class="fas fa-search"></i></span><span>Search Item</span></div>
-        <div class="burger-nav-item" id="nav-tools" onclick="navTo('tools')"><span class="nav-icon"><i class="fas fa-tools"></i></span><span>Tools</span></div>
+<div class="burger-nav-item" id="nav-tools" onclick="navTo('tools')"><span class="nav-icon"><i class="fas fa-tools"></i></span><span>Tools</span></div>
+        <div class="burger-nav-item" id="nav-minigames" onclick="toggleMiniGames()"><span class="nav-icon"><i class="fas fa-gamepad"></i></span><span style="flex:1">Mini Game</span><i class="fas fa-chevron-down" id="miniGamesChevron" style="font-size:11px;transition:transform .2s"></i></div>
+        <div id="miniGamesSubmenu" class="mini-games-submenu">
+          <div class="burger-nav-item mini-game-child" id="nav-surgery" onclick="navTo('surgery')"><span class="nav-icon"><i class="fas fa-user-md"></i></span><span>Surgery</span></div>
+          <div class="burger-nav-item mini-game-child" id="nav-startopia" onclick="navTo('startopia')"><span class="nav-icon"><i class="fas fa-rocket"></i></span><span>Startopia</span></div>
+        </div>
         <div class="burger-nav-item" id="nav-community" onclick="navTo('community')"><span class="nav-icon"><i class="fas fa-users"></i></span><span>Community</span></div>
       </div>
     </div>
@@ -2233,7 +2287,6 @@
           <p class="info-highlight" style="margin-top:20px;"><i class="fas fa-shield-alt"></i> Gambar tidak bisa di-download langsung. Gunakan tombol download resmi.</p>
         </div>
       </div>
-
       <!-- TOOLS PAGE -->
       <div class="page" id="page-tools">
         <div class="tools-grid">
@@ -2373,7 +2426,113 @@
         </div>
       </div>
 
+
+      <!-- SURGERY SIMULATOR -->
+      <div class="page" id="page-surgery">
+        <div class="info-card">
+          <h2><i class="fas fa-user-md" style="color:var(--neon-cyan)"></i> Growtopia Surgery Simulator</h2>
+          <p>Latihan mini-game surgery bergaya Growtopia. Pilih alat sesuai instruksi, jaga kondisi pasien, dan selesaikan prosedur. Ini simulasi mandiri, bukan koneksi ke server GTPS.</p>
+          <div class="surg-layout" style="margin-top:18px">
+            <section class="surg-patient">
+              <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+                <div><div style="font-size:11px;color:var(--text-dim);letter-spacing:1px">PATIENT</div><h3 id="surgPatientName" style="color:var(--neon-cyan);margin-top:4px">Patient #001</h3></div>
+                <span class="badge-id" id="surgState">WAITING</span>
+              </div>
+              <div style="text-align:center;padding:18px 0 8px"><i class="fas fa-bed-pulse" style="font-size:68px;color:#d4af37"></i><div id="surgCondition" style="margin-top:10px;font-weight:700">Pasien menunggu operasi</div><small id="surgInstruction" style="color:var(--text-dim)">Tekan Mulai Operasi untuk memulai.</small></div>
+              <div style="margin:12px 0;padding:12px;border:1px solid rgba(212,175,55,.28);border-radius:10px;background:rgba(212,175,55,.06);text-align:left">
+                <div style="font-size:10px;letter-spacing:1px;color:#d8b85c;font-weight:800">PATIENT DIAGNOSIS</div>
+                <div id="surgDiagnosis" style="font-weight:700;margin-top:5px">Belum diperiksa</div>
+                <div style="font-size:10px;letter-spacing:1px;color:#d8b85c;font-weight:800;margin-top:12px">RECOMMENDED ACTION</div>
+                <div id="surgNextAction" style="font-size:13px;margin-top:5px;color:var(--text-dim)">Gunakan Ultrasound untuk mengetahui penyakit pasien.</div>
+              </div>
+              <div class="surg-vitals">
+                <div class="surg-vital"><small>HEART RATE</small><b id="surgHeart">--</b><small>BPM</small></div>
+                <div class="surg-vital"><small>TEMPERATURE</small><b id="surgTemp">--</b><small>°C</small></div>
+                <div class="surg-vital"><small>HEALTH</small><b id="surgHealthText">100%</b><div class="surg-meter"><span id="surgHealthBar"></span></div></div>
+              </div>
+              <div class="surg-actions"><button class="surg-mainbtn" id="surgStart">▶ Mulai Operasi</button><button class="surg-mainbtn secondary" id="surgReset">Reset</button></div>
+            </section>
+            <section>
+              <div class="surg-patient" style="min-height:0;padding:16px">
+                <div style="font-size:11px;color:var(--text-dim);letter-spacing:1px">LANGKAH OPERASI</div>
+                <h3 id="surgStepTitle" style="margin:8px 0;color:var(--neon-cyan)">Belum dimulai</h3>
+                <p id="surgStepHint" style="font-size:12px;color:var(--text-dim)">Instruksi tindakan akan muncul di sini.</p>
+                <div class="surg-tools" id="surgTools"></div>
+              </div>
+              <details class="surg-guide" style="margin-top:12px;background:rgba(212,175,55,.055);border:1px solid rgba(212,175,55,.24);border-radius:12px;padding:12px">
+                <summary style="cursor:pointer;color:#e6c76a;font-weight:700">📖 Guide Surgery — cara menggunakan semua tools</summary>
+                <p style="font-size:12px;color:var(--text-dim);margin:10px 0">Mulai operasi, baca kondisi pasien, lalu gunakan alat sesuai masalah. Salah memilih alat dapat mengurangi Health.</p>
+                <div style="display:grid;gap:8px;font-size:12px;line-height:1.5">
+                  <div><b>1. Ultrasound</b> — gunakan di awal untuk memeriksa dan membuka diagnosis pasien.</div>
+                  <div><b>2. Defibrillator</b> — hanya saat jantung pasien berhenti (Heart Stopped).</div>
+                  <div><b>3. Anesthetic</b> — buat pasien tertidur sebelum melakukan sayatan.</div>
+                  <div><b>4. Scalpel</b> — buat sayatan setelah pasien tertidur; sayatan dapat menyebabkan pendarahan.</div>
+                  <div><b>5. Clamp</b> — jepit sumber pendarahan setelah ada sayatan.</div>
+                  <div><b>6. Stitches</b> — hentikan pendarahan dan tutup sayatan. Ulangi jika masih ada sayatan.</div>
+                  <div><b>7. Sponge</b> — bersihkan pandangan saat layar operasi terhalang/kabur.</div>
+                  <div><b>8. Antiseptic</b> — bersihkan area operasi jika terdeteksi kotor.</div>
+                  <div><b>9. Lab Kit</b> — lakukan tes jika pasien mengalami Flu; ini membuka penggunaan Antibiotics.</div>
+                  <div><b>10. Antibiotics</b> — berikan setelah Lab Kit jika pasien masih demam.</div>
+                  <div><b>11. Transfusion</b> — pulihkan darah saat pasien mengalami kehilangan darah dan pulse lemah.</div>
+                  <div><b>12. Pins</b> — stabilkan tulang remuk setelah diagnosis dan membuat sayatan.</div>
+                  <div><b>13. Splint</b> — perbaiki tulang patah; pada kasus tulang remuk, gunakan setelah Pins.</div>
+                  <div><b>14. Love Mallet</b> — hilangkan status Love Struck jika muncul.</div>
+                </div>
+                <p style="font-size:11px;color:var(--text-dim);margin:12px 0 0">Tips: jangan gunakan alat secara acak. Perhatikan pesan error, status pasien, dan log operasi. Ini panduan untuk simulator latihan, bukan panduan medis nyata.</p>
+              </details>
+              <div class="surg-log" id="surgLog" style="margin-top:12px">Log operasi akan tampil di sini.</div>
+            </section>
+          </div>
+          <div style="margin-top:14px;font-size:11px;color:var(--text-dim)">Catatan: urutan prosedur merupakan mode latihan sederhana untuk dashboard, bukan replika penuh mekanik atau instruksi medis nyata. Sprite item: Growtopia Wiki.</div>
+        </div>
+      </div>
+
       <!-- COMMUNITY -->
+      <div class="page" id="page-startopia">
+        <div class="glass-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div><h2 style="color:#7dd3fc"><i class="fas fa-rocket"></i> STARTOPIA SIMULATOR</h2><p style="color:var(--text-dim);font-size:12px">Star Voyage Training • Growtopia</p></div>
+            <span class="badge-id" id="staSector">ALPHA SECTOR</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0">
+            <div class="surg-vital"><small>SHIP HULL</small><b id="staHull">100%</b><div class="surg-meter"><span id="staHullBar"></span></div></div>
+            <div class="surg-vital"><small>CREW HEALTH</small><b id="staCrew">100%</b><div class="surg-meter"><span id="staCrewBar"></span></div></div>
+            <div class="surg-vital"><small>REPUTATION</small><b id="staRep">100%</b><div class="surg-meter"><span id="staRepBar"></span></div></div>
+          </div>
+          <div class="surg-patient" style="padding:16px;text-align:center">
+            <i class="fas fa-shuttle-space" style="font-size:56px;color:#7dd3fc"></i>
+            <h3 id="staMissionTitle" style="margin:10px 0;color:#7dd3fc">Starship siap berangkat</h3>
+            <p id="staMissionDesc" style="font-size:12px;color:var(--text-dim)">Pilih misi, lalu mulai Star Voyage.</p>
+            <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+              <select id="staMissionSelect" class="surg-mainbtn secondary" style="max-width:260px;color:var(--text-primary);background:#182635">
+                <option value="course">Set a Course</option><option value="hunt">Parasite Hunt</option><option value="data">Warp Data</option><option value="attack">Rebel Attack</option><option value="challenge">A Challenge?!</option><option value="outpost">Outpost Attack</option><option value="solar">Solar Impact!</option><option value="windy">Windy Days</option><option value="temple">Ancient Temple</option><option value="ghost">Ghost Ship</option><option value="bad">Bad Taste</option><option value="rescue">Ship Rescue</option>
+              </select>
+              <button class="surg-mainbtn" id="staStart">🚀 Begin Star Voyage</button><button class="surg-mainbtn secondary" id="staReset">Reset</button>
+            </div>
+          </div>
+          <div class="surg-patient" style="padding:16px;margin-top:12px">
+            <div style="font-size:11px;color:var(--text-dim);letter-spacing:1px">VOYAGE OBJECTIVE</div>
+            <h3 id="staStepTitle" style="margin:8px 0;color:#7dd3fc">Menunggu misi</h3>
+            <p id="staStepHint" style="font-size:12px;color:var(--text-dim)">Pilih misi untuk melihat urutan tools.</p>
+            <div class="surg-tools" id="staTools"></div>
+          </div>
+          <div class="surg-log" id="staLog" style="margin-top:12px;min-height:100px">Star voyage log akan muncul di sini.</div>
+          <details style="margin-top:12px;background:rgba(56,189,248,.055);border:1px solid rgba(125,211,252,.24);border-radius:12px;padding:12px">
+            <summary style="cursor:pointer;color:#7dd3fc;font-weight:700">📖 Startopia Guide — fungsi tools & cara bermain</summary>
+            <p style="font-size:12px;color:var(--text-dim);margin:10px 0">Pilih misi dan ikuti urutan tools dari kiri ke kanan. Salah memilih tool akan mengurangi reputasi. Simulator ini untuk latihan dan tidak terhubung ke server Growtopia.</p>
+            <div style="display:grid;gap:8px;font-size:12px;line-height:1.5">
+              <div><b>AI Brain</b> — analisis, pertahanan komputer, dan serangan teknologi.</div><div><b>Cyborg Diplomat</b> — berbicara dengan alien dan meredakan konflik.</div>
+              <div><b>Galactibolt</b> — memperbaiki hull/kapal.</div><div><b>Gigablaster</b> — melindungi kru dari serangan alien.</div>
+              <div><b>Growton Torpedo</b> — menyerang kapal musuh atau makhluk besar.</div><div><b>HyperShields</b> — melindungi kapal dari serangan.</div>
+              <div><b>Quadriscanner</b> — memindai data dan objek penting.</div><div><b>Space Meds</b> — memulihkan kesehatan kru.</div>
+              <div><b>Star Supplies</b> — memulihkan reputasi dan mengalihkan perhatian makhluk.</div><div><b>Stellar Documents</b> — menangani urusan diplomatik/dokumen.</div>
+              <div><b>Tactical Drone</b> — pemindaian awal; banyak misi meminta tool ini pertama.</div><div><b>Teleporter Charge</b> — mengirim kru dalam perjalanan.</div>
+            </div>
+            <p style="font-size:11px;color:var(--text-dim);margin-top:12px">Tips: jaga Hull, Crew, dan Reputation. Hull/Crew terlalu rendah atau Reputation habis menyebabkan voyage gagal.</p>
+          </details>
+          <div style="font-size:11px;color:var(--text-dim);margin-top:12px">Mode latihan mandiri. Mekanik dan hasil simulasi disederhanakan; bukan replika penuh Startopia asli.</div>
+        </div>
+      </div>
       <div class="page" id="page-community">
         <div class="info-card" style="text-align:center;">
           <h2>🤖 COMMUNITY HUB</h2>
@@ -2419,7 +2578,7 @@
           this.speedX = (Math.random() - 0.5) * 0.8;
           this.speedY = (Math.random() - 0.5) * 0.8;
           this.opacity = Math.random() * 0.5 + 0.1;
-          this.hue = Math.random() * 60 + 180;
+          this.hue = Math.random() * 22 + 38;
         }
         update() {
           this.x += this.speedX;
@@ -2451,7 +2610,7 @@
               ctx.moveTo(particles[i].x, particles[i].y);
               ctx.lineTo(particles[j].x, particles[j].y);
               const alpha = 0.1 * (1 - dist / 180);
-              ctx.strokeStyle = `rgba(0, 240, 255, ${alpha})`;
+              ctx.strokeStyle = `rgba(212, 175, 55, ${alpha})`;
               ctx.lineWidth = 0.6;
               ctx.stroke();
             }
@@ -2534,7 +2693,7 @@
 
       window.copyText = function(text) { copyToClipboard(text, 'Config'); };
 
-      const allPages = ['home', 'info', 'host', 'howtoplay', 'search', 'tools', 'community'];
+      const allPages = ['home', 'info', 'host', 'howtoplay', 'search', 'tools', 'surgery', 'startopia', 'community'];
       const navMap = {
         home: 'nav-home',
         info: 'nav-info',
@@ -2542,13 +2701,30 @@
         howtoplay: 'nav-howtoplay',
         search: 'nav-search',
         tools: 'nav-tools',
+        surgery: 'nav-surgery',
+        startopia: 'nav-startopia',
         community: 'nav-community'
+      };
+
+      window.toggleMiniGames = function(){
+        const menu=document.getElementById('miniGamesSubmenu');
+        const arrow=document.getElementById('miniGamesChevron');
+        const parent=document.getElementById('nav-minigames');
+        const open=menu.classList.toggle('open');
+        arrow.style.transform=open?'rotate(180deg)':'rotate(0deg)';
+        parent.classList.toggle('active',open);
       };
 
       window.navTo = function(p) {
         closeBurger();
         allPages.forEach(i => document.getElementById('page-' + i)?.classList.remove('active'));
         document.getElementById('page-' + p)?.classList.add('active');
+        const miniParent=document.getElementById('nav-minigames');
+        const miniSub=document.getElementById('miniGamesSubmenu');
+        const miniArrow=document.getElementById('miniGamesChevron');
+        const inMiniGame=(p==='surgery'||p==='startopia');
+        miniParent?.classList.toggle('active',inMiniGame);
+        if(inMiniGame){miniSub?.classList.add('open');if(miniArrow)miniArrow.style.transform='rotate(180deg)';}
         for (const [k, id] of Object.entries(navMap)) {
           const item = document.getElementById(id);
           if (item) {
@@ -2624,13 +2800,13 @@
             datasets: [{
               label: 'Active Worlds',
               data,
-              borderColor: '#00f0ff',
-              backgroundColor: 'rgba(0,240,255,0.04)',
+              borderColor: '#d4af37',
+              backgroundColor: 'rgba(212,175,55,0.04)',
               borderWidth: 2.5,
               tension: 0.4,
               fill: true,
-              pointBackgroundColor: '#00f0ff',
-              pointBorderColor: '#0a0a0f',
+              pointBackgroundColor: '#d4af37',
+              pointBorderColor: '#100d08',
               pointRadius: 3,
               pointHoverRadius: 6,
               pointBorderWidth: 1
@@ -2769,6 +2945,8 @@
         }
       });
 
+
+
       // ========== RGBA COLOR TOOL ==========
       function updateRGBA() {
         const b = parseInt(document.getElementById('rgbaR').value);
@@ -2814,6 +2992,232 @@
       document.getElementById('rgbaG').addEventListener('input', updateRGBA);
       document.getElementById('rgbaB').addEventListener('input', updateRGBA);
       document.getElementById('rgbaA').addEventListener('input', updateRGBA);
+
+
+      // GROWtopia SURGERY PRACTICE SIMULATOR - FULL TOOLSET
+      (function initSurgerySimulator(){
+        const $=id=>document.getElementById(id);
+        const tools=[
+          ['Defibrillator','fa-bolt','Restart stopped heart','https://cdn.growtopiawiki.com/sprites/4312.png'],
+          ['Sponge','fa-bandage','Clear the operation view','https://cdn.growtopiawiki.com/sprites/1258.png'],
+          ['Anesthetic','fa-syringe','Put patient to sleep','https://cdn.growtopiawiki.com/sprites/1262.png'],
+          ['Stitches','fa-grip-lines','Stop bleeding and close incisions','https://cdn.growtopiawiki.com/sprites/1270.png'],
+          ['Scalpel','fa-scissors','Make an incision while unconscious','https://cdn.growtopiawiki.com/sprites/1260.png'],
+          ['Ultrasound','fa-wave-square','Diagnose the patient and bones','https://cdn.growtopiawiki.com/sprites/4316.png'],
+          ['Antiseptic','fa-pump-medical','Disinfect operation site','https://cdn.growtopiawiki.com/sprites/1264.png'],
+          ['Lab Kit','fa-vial','Test for flu and unlock antibiotics','https://cdn.growtopiawiki.com/sprites/4318.png'],
+          ['Antibiotics','fa-capsules','Treat fever after Lab Kit','https://cdn.growtopiawiki.com/sprites/1266.png'],
+          ['Transfusion','fa-droplet','Restore weak pulse / blood','https://cdn.growtopiawiki.com/sprites/4310.png'],
+          ['Splint','fa-bone','Repair a broken bone','https://cdn.growtopiawiki.com/sprites/1268.png'],
+          ['Pins','fa-thumbtack','Repair a shattered bone after incision','https://cdn.growtopiawiki.com/sprites/4308.png'],
+          ['Clamp','fa-hand','Slow bleeding after incision','https://cdn.growtopiawiki.com/sprites/4314.png'],
+          ['Love Mallet','fa-heart','Remove Love Struck status','https://cdn.growtopiawiki.com/sprites/9310.png']
+        ];
+        let running=false,health=100,score=0,turn=0,caseData=null,diagnosed=false,asleep=false,incisions=0,bleeding=false,fever=false,flu=false,broken=false,shattered=false,heartStopped=false,unsanitary=false,viewBlocked=false,loveStruck=false,labDone=false,antibioticsDone=false;
+        const cases=[
+          {name:'Flu & Fever',fever:true,flu:true,unsanitary:true,desc:'Patient has a rising fever.'},
+          {name:'Fracture',broken:true,desc:'Patient may have a bone injury. Diagnose first.'},
+          {name:'Shattered Bone',shattered:true,desc:'Patient has a serious bone injury.'},
+          {name:'Blood Loss',bleeding:true,desc:'Patient has a weak pulse and blood loss.'},
+          {name:'Cardiac Emergency',heartStopped:true,desc:'Patient has a critical heart condition.'},
+          {name:'Love Struck',loveStruck:true,desc:'Patient is affected by Love Struck.'},
+          {name:'Complex Surgery',fever:true,flu:true,unsanitary:true,shattered:true,bleeding:true,desc:'Multiple conditions detected. Diagnose carefully.'}
+        ];
+        function log(msg,kind){const box=$('surgLog'),line=document.createElement('div');line.className=kind||'';line.textContent=msg;box.appendChild(line);box.scrollTop=box.scrollHeight;}
+        function updateVitals(){
+          $('surgHealthText').textContent=health+'%';$('surgHealthBar').style.width=health+'%';
+          $('surgHealthBar').style.background=health<35?'#e35d6a':'linear-gradient(90deg,#b78b24,#f0d27a)';
+          $('surgHeart').textContent=heartStopped?'STOP':(bleeding?'WEAK':'82');
+          $('surgTemp').textContent=fever?'101.8':'98.6';
+        }
+        function statusText(){
+          if(!diagnosed)return 'Belum diperiksa — gunakan Ultrasound';
+          const flags=[];
+          if(heartStopped)flags.push('Heart stopped');
+          if(viewBlocked)flags.push("Can't see");
+          if(bleeding)flags.push('Losing blood');
+          if(fever)flags.push('Fever');
+          if(unsanitary)flags.push('Unsanitary');
+          if(broken)flags.push('Broken bone');
+          if(shattered)flags.push('Shattered bone');
+          if(loveStruck)flags.push('Love Struck');
+          return flags.length?flags.join(' • '):'Kondisi utama sudah stabil';
+        }
+        function nextAction(){
+          if(!diagnosed)return '🔎 Gunakan Ultrasound untuk mengetahui penyakit pasien.';
+          if(heartStopped)return '⚡ Gunakan Defibrillator untuk mengembalikan detak jantung.';
+          if(viewBlocked)return '🧽 Gunakan Sponge untuk membersihkan pandangan.';
+          if(unsanitary)return '🧴 Gunakan Antiseptic untuk membersihkan area operasi.';
+          if(flu&&!labDone)return '🧪 Gunakan Lab Kit untuk memeriksa flu.';
+          if(fever&&labDone)return '💊 Gunakan Antibiotics untuk mengatasi demam.';
+          if(shattered){
+            if(!asleep)return '💉 Gunakan Anesthetic agar pasien tertidur.';
+            if(incisions<1)return '🔪 Gunakan Scalpel untuk membuat sayatan.';
+            return '📌 Gunakan Pins untuk menstabilkan tulang remuk.';
+          }
+          if(broken)return '🦴 Gunakan Splint untuk memperbaiki tulang patah.';
+          if(bleeding&&incisions===0)return '🩸 Gunakan Transfusion untuk memulihkan darah pasien.';
+          if(bleeding&&incisions>0)return '🗜️ Gunakan Clamp untuk menghentikan pendarahan.';
+          if(incisions>0)return '🪡 Gunakan Stitches untuk menutup sayatan.';
+          if(loveStruck)return '🔨 Gunakan Love Mallet untuk menghilangkan Love Struck.';
+          return '✅ Kondisi pasien sudah stabil. Selesaikan operasi.';
+        }
+        function diagnosisText(){
+          if(!diagnosed)return 'Belum diperiksa';
+          const issues=[];
+          if(heartStopped)issues.push('Jantung berhenti');
+          if(flu&&!antibioticsDone)issues.push('Flu');
+          if(fever)issues.push('Demam');
+          if(unsanitary)issues.push('Area operasi kotor');
+          if(shattered)issues.push('Tulang remuk');
+          else if(broken)issues.push('Tulang patah');
+          if(bleeding)issues.push('Kehilangan darah');
+          if(loveStruck)issues.push('Love Struck');
+          return issues.length?issues.join(' • '):'Tidak ada masalah tersisa';
+        }
+        function render(){
+          updateVitals();
+          $('surgCondition').textContent=statusText();
+          $('surgDiagnosis').textContent=diagnosisText();
+          $('surgNextAction').textContent=$('surgState').textContent==='SUCCESS'?'✅ Pasien berhasil ditangani.':$('surgState').textContent==='FAILED'?'❗ Pasien tidak stabil. Tekan Reset untuk mencoba lagi.':running?nextAction():(diagnosed?'Diagnosis tersimpan. Tekan Mulai Operasi.':'Gunakan Ultrasound untuk mengetahui penyakit pasien.');
+          $('surgTools').querySelectorAll('button').forEach(btn=>btn.disabled=!running);
+          $('surgState').textContent=running?'IN SURGERY':($('surgState').textContent==='SUCCESS'?'SUCCESS':$('surgState').textContent==='FAILED'?'FAILED':'WAITING');
+          if(running){
+            $('surgStepTitle').textContent='Patient status';
+            $('surgStepHint').textContent=nextAction();
+            $('surgInstruction').textContent=statusText();
+          }
+        }
+        function reset(){
+          running=false;health=100;score=0;turn=0;diagnosed=false;asleep=false;incisions=0;bleeding=false;fever=false;flu=false;broken=false;shattered=false;heartStopped=false;unsanitary=false;viewBlocked=false;loveStruck=false;labDone=false;antibioticsDone=false;
+          caseData=cases[Math.floor(Math.random()*cases.length)];
+          Object.keys(caseData).forEach(k=>{if(typeof caseData[k]==='boolean'&&k!=='desc')window.__unused=k;});
+          fever=!!caseData.fever;flu=!!caseData.flu;unsanitary=!!caseData.unsanitary;broken=!!caseData.broken;shattered=!!caseData.shattered;bleeding=!!caseData.bleeding;heartStopped=!!caseData.heartStopped;loveStruck=!!caseData.loveStruck;
+          $('surgPatientName').textContent='Patient #'+String(Math.floor(Math.random()*899)+100);
+          $('surgHeart').textContent='--';$('surgTemp').textContent='--';$('surgCondition').textContent='Pasien menunggu operasi';
+          $('surgInstruction').textContent='Tekan Mulai Operasi untuk memulai.';
+          $('surgStepTitle').textContent='Belum dimulai';$('surgStepHint').textContent='Pilih alat sesuai kondisi pasien.';
+          $('surgState').textContent='WAITING';$('surgLog').textContent='Log operasi akan tampil di sini.';render();
+        }
+        function fail(reason){
+          health=Math.max(0,health-18);log('✕ '+reason+' (-18% health).','bad');
+          if(health<=0){running=false;$('surgState').textContent='FAILED';$('surgStepTitle').textContent='Patient Unstable';$('surgStepHint').textContent='Simulasi gagal. Tekan Reset untuk pasien baru.';log('SURGERY FAILED.','bad');}
+          render();
+        }
+        function useTool(name){
+          if(name==='Ultrasound'){
+            if(diagnosed)return fail('Ultrasound hanya digunakan sekali');
+            diagnosed=true;score+=100;log('✓ Diagnosis: '+caseData.name+'. Kondisi pasien terungkap.','good');
+          }else if(name==='Defibrillator'){
+            if(!heartStopped)return fail('Defibrillator hanya untuk kondisi heart stopped');
+            heartStopped=false;score+=100;log('✓ Jantung kembali berdetak.','good');
+          }else if(name==='Sponge'){
+            if(!viewBlocked)return fail('Pandangan operasi belum terhalang');
+            viewBlocked=false;score+=50;log('✓ Area operasi kembali terlihat.','good');
+          }else if(name==='Anesthetic'){
+            if(asleep)return fail('Pasien sudah tidak sadar');
+            asleep=true;score+=50;log('✓ Pasien tertidur. Scalpel sekarang dapat digunakan.','good');
+          }else if(name==='Scalpel'){
+            if(!asleep)return fail('Pasien harus tidak sadar sebelum menggunakan Scalpel');
+            if(incisions>=2)return fail('Jumlah sayatan simulasi sudah cukup');
+            incisions++;bleeding=true;score+=75;log('✓ Sayatan dibuat. Perhatikan kondisi bleeding.','good');
+          }else if(name==='Stitches'){
+            if(!bleeding&&incisions===0)return fail('Tidak ada pendarahan atau sayatan untuk dijahit');
+            bleeding=false;if(incisions>0)incisions--;score+=75;log('✓ Pendarahan dikendalikan dan sayatan ditutup.','good');
+          }else if(name==='Clamp'){
+            if(incisions<1)return fail('Clamp membutuhkan setidaknya satu sayatan');
+            if(!bleeding)return fail('Pasien tidak sedang kehilangan darah');
+            bleeding=false;score+=50;log('✓ Pembuluh darah dijepit; kehilangan darah melambat.','good');
+          }else if(name==='Antiseptic'){
+            if(!unsanitary)return fail('Area operasi sudah bersih');
+            unsanitary=false;score+=75;log('✓ Area operasi didisinfeksi.','good');
+          }else if(name==='Lab Kit'){
+            if(!flu)return fail('Lab Kit tidak diperlukan pada diagnosis ini');
+            if(labDone)return fail('Lab Kit sudah digunakan');
+            labDone=true;score+=75;log('✓ Tes laboratorium selesai. Antibiotics terbuka.','good');
+          }else if(name==='Antibiotics'){
+            if(!labDone)return fail('Gunakan Lab Kit terlebih dahulu');
+            if(!fever)return fail('Pasien tidak mengalami demam');
+            fever=false;antibioticsDone=true;score+=100;log('✓ Demam berhasil ditangani.','good');
+          }else if(name==='Transfusion'){
+            if(!bleeding)return fail('Transfusion hanya diperlukan saat pulse lemah akibat kehilangan darah');
+            bleeding=false;score+=75;log('✓ Transfusion memulihkan volume darah pasien.','good');
+          }else if(name==='Splint'){
+            if(!diagnosed)return fail('Gunakan Ultrasound untuk diagnosis terlebih dahulu');
+            if(!broken)return fail('Tidak ditemukan tulang patah');
+            broken=false;score+=100;log('✓ Fraktur berhasil diperbaiki.','good');
+          }else if(name==='Pins'){
+            if(!diagnosed||incisions<1)return fail('Pins membutuhkan diagnosis dan setidaknya satu sayatan');
+            if(!shattered)return fail('Tidak ditemukan tulang remuk');
+            shattered=false;broken=true;score+=100;log('✓ Tulang remuk distabilkan menjadi patah. Lanjutkan dengan Splint.','good');
+          }else if(name==='Love Mallet'){
+            if(!loveStruck)return fail('Pasien tidak terkena Love Struck');
+            loveStruck=false;score+=100;log('✓ Status Love Struck dihilangkan.','good');
+          }
+          turn++;
+          if(turn%3===0&&running&&!asleep){viewBlocked=true;log('! Pandangan mulai kabur — gunakan Sponge.','bad');}
+          if(turn%4===0&&running&&!antibioticsDone&&unsanitary){fever=true;log('! Area kotor memicu demam.','bad');}
+          const resolved=diagnosed&&!heartStopped&&!fever&&!unsanitary&&!bleeding&&!broken&&!shattered&&!loveStruck&&!viewBlocked&&incisions===0;
+          if(resolved){
+            running=false;$('surgState').textContent='SUCCESS';$('surgCondition').textContent='Operasi berhasil!';$('surgStepTitle').textContent='Surgery Completed';$('surgStepHint').textContent='Skor akhir: '+score+' poin.';$('surgInstruction').textContent='Pasien berhasil melewati simulasi.';log('SURGERY SUCCESS — skor '+score+' poin.','good');
+          }else if(running&&health>0){
+            $('surgStepTitle').textContent='Turn '+turn+' — '+caseData.name;
+            $('surgStepHint').textContent=nextAction();
+          }
+          render();
+        }
+        $('surgStart').addEventListener('click',()=>{
+          if(running)return;reset();running=true;
+          $('surgCondition').textContent=caseData.desc;
+          $('surgHeart').textContent=heartStopped?'STOP':(bleeding?'WEAK':'82');
+          $('surgTemp').textContent=fever?'101.8':'98.6';
+          $('surgStepTitle').textContent='Turn 0 — '+caseData.name;
+          $('surgStepHint').textContent='Mulai dengan membaca kondisi pasien. Gunakan Ultrasound untuk diagnosis.';
+          $('surgLog').textContent='';log('Operasi dimulai. Kasus: '+caseData.name+'.','good');render();
+        });
+        $('surgReset').addEventListener('click',reset);
+        $('surgTools').innerHTML=tools.map(t=>'<button class="surg-tool" data-tool="'+t[0]+'" title="'+t[2]+'" disabled><img src="'+t[3]+'" alt="'+t[0]+'" loading="lazy"><span>'+t[0]+'</span></button>').join('');
+        $('surgTools').addEventListener('click',e=>{const btn=e.target.closest('button[data-tool]');if(btn&&running)useTool(btn.dataset.tool);});
+        reset();
+      })();
+
+      // ========== STARTOPIA TRAINING SIMULATOR ==========
+      (function initStartopia(){
+        const $=id=>document.getElementById(id);
+        const sprite={'AI Brain':'6520','Cyborg Diplomat':'6538','Galactibolt':'6522','Gigablaster':'6528','Growton Torpedo':'6540','HyperShields':'6518','Quadriscanner':'6530','Space Meds':'6524','Star Supplies':'6536','Stellar Documents':'6534','Tactical Drone':'6532','Teleporter Charge':'6526'};
+        const missions={
+          course:{name:'Set a Course',desc:'Set koordinat dan siapkan navigasi starship.',seq:['Tactical Drone','Stellar Documents']},
+          hunt:{name:'Parasite Hunt',desc:'Lacak dan singkirkan parasit di sekitar kapal.',seq:['Tactical Drone','Teleporter Charge','Quadriscanner','Gigablaster','Teleporter Charge']},
+          data:{name:'Warp Data',desc:'Kumpulkan dan analisis data selama warp.',seq:['Tactical Drone','Teleporter Charge','Quadriscanner','Teleporter Charge','Stellar Documents']},
+          attack:{name:'Rebel Attack',desc:'Bertahan dari serangan kapal pemberontak.',seq:['Tactical Drone','HyperShields','Growton Torpedo','Growton Torpedo']},
+          challenge:{name:'A Challenge?!',desc:'Hadapi rangkaian tantangan pertahanan.',seq:['Tactical Drone','HyperShields','HyperShields','HyperShields','HyperShields']},
+          outpost:{name:'Outpost Attack',desc:'Hadapi outpost musuh dan negosiasi.',seq:['Tactical Drone','Growton Torpedo','Cyborg Diplomat','Teleporter Charge','Stellar Documents','Teleporter Charge']},
+          solar:{name:'Solar Impact!',desc:'Kapal terkena dampak badai matahari.',seq:['HyperShields','Galactibolt','Space Meds','AI Brain','Tactical Drone']},
+          windy:{name:'Windy Days',desc:'Navigasi melalui badai ruang angkasa.',seq:['Tactical Drone','Teleporter Charge','Quadriscanner','Teleporter Charge']},
+          temple:{name:'Ancient Temple',desc:'Jelajahi kuil kuno dan amankan temuannya.',seq:['Tactical Drone','Cyborg Diplomat','Star Supplies','Stellar Documents']},
+          ghost:{name:'Ghost Ship',desc:'Selidiki kapal misterius yang terlantar.',seq:['Tactical Drone','Teleporter Charge','Quadriscanner','Cyborg Diplomat','Stellar Documents','Teleporter Charge']},
+          bad:{name:'Bad Taste',desc:'Selesaikan konflik diplomatik dan ancaman alien.',seq:['Teleporter Charge','Cyborg Diplomat','Stellar Documents','Gigablaster']},
+          rescue:{name:'Ship Rescue',desc:'Temukan dan selamatkan kru kapal lain.',seq:['Tactical Drone','Teleporter Charge','Quadriscanner','Space Meds','Teleporter Charge']}
+        };
+        let active=false,step=0,mission=null,hull=100,crew=100,rep=100,miles=0,score=0;
+        function log(msg,cls=''){const el=$('staLog');el.innerHTML+='<div class="'+cls+'">'+msg+'</div>';el.scrollTop=el.scrollHeight;}
+        function bars(){[['staHull',hull],['staCrew',crew],['staRep',rep]].forEach(([id,v])=>{$(id).textContent=Math.max(0,v)+'%';$(id+'Bar').style.width=Math.max(0,v)+'%';});}
+        function render(){bars();$('staTools').querySelectorAll('button').forEach(b=>b.disabled=!active);if(active&&mission){$('staStepTitle').textContent='Step '+(step+1)+' / '+mission.seq.length+' — '+mission.name;$('staStepHint').textContent='Gunakan: '+mission.seq[step]+'. Ikuti urutan misi.';}}
+        function reset(){active=false;step=0;mission=null;hull=100;crew=100;rep=100;$('staSector').textContent='ALPHA SECTOR';$('staMissionTitle').textContent='Starship siap berangkat';$('staMissionDesc').textContent='Pilih misi, lalu mulai Star Voyage.';$('staStepTitle').textContent='Menunggu misi';$('staStepHint').textContent='Pilih misi untuk melihat urutan tools.';$('staLog').textContent='Star voyage log akan muncul di sini.';bars();render();}
+        function fail(){active=false;$('staMissionTitle').textContent='Voyage Failed';$('staStepTitle').textContent='Starship harus mundur';$('staStepHint').textContent='Reputation habis. Tekan Reset untuk mencoba lagi.';log('VOYAGE FAILED — kapal gagal menyelesaikan misi.','bad');render();}
+        function useTool(name){
+          if(!active||!mission)return;
+          const expected=mission.seq[step];
+          if(name!==expected){rep=Math.max(0,rep-12);hull=Math.max(1,hull-2);log('✕ Tool salah: '+name+'. Seharusnya '+expected+'. Reputation -12%.','bad');if(rep<=0)fail();else render();return;}
+          step++;score+=100;log('✓ '+name+' berhasil digunakan. Step '+step+'/'+mission.seq.length+'.','good');
+          if(step>=mission.seq.length){active=false;miles++;score+=250;hull=Math.max(1,hull-3);crew=Math.max(1,crew-2);$('staMissionTitle').textContent='Voyage Completed!';$('staMissionDesc').textContent='Misi '+mission.name+' berhasil diselesaikan.';$('staStepTitle').textContent='Star Voyage Success';$('staStepHint').textContent='Star Miles: '+miles+' • Total Score: '+score;log('★ VOYAGE SUCCESS — +1 Star Mile, +350 score.','good');render();return;}
+          if(step%2===0){hull=Math.max(1,hull-2);crew=Math.max(1,crew-1);}render();
+        }
+        $('staStart').addEventListener('click',()=>{if(active)return;mission=missions[$('staMissionSelect').value];step=0;active=true;hull=100;crew=100;rep=100;$('staMissionTitle').textContent=mission.name;$('staMissionDesc').textContent=mission.desc;$('staLog').textContent='';log('Star voyage dimulai: '+mission.name+'.','good');render();});
+        $('staReset').addEventListener('click',reset);
+        $('staTools').innerHTML=Object.keys(sprite).map(n=>'<button class="surg-tool" data-star-tool="'+n+'" title="'+n+'" disabled><img src="https://cdn.growtopiawiki.com/sprites/'+sprite[n]+'.png" alt="'+n+'" loading="lazy"><span>'+n+'</span></button>').join('');
+        $('staTools').addEventListener('click',e=>{const b=e.target.closest('button[data-star-tool]');if(b)useTool(b.dataset.starTool);});reset();
+      })();
 
       // ========== INIT ==========
       updateDashboard();
