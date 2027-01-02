@@ -200,6 +200,8 @@
     @media(max-width:480px){.mines-board{gap:5px}.mine-tile{border-radius:7px}.mines-stats b{font-size:16px}}
 
 
+    .arcade-wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:13px 16px;border:1px solid rgba(255,82,107,.35);border-radius:13px;background:linear-gradient(110deg,rgba(220,38,70,.13),rgba(18,13,17,.8));position:relative;z-index:3}.arcade-wallet span{font-size:11px;letter-spacing:1px;font-weight:800;color:#ff9aaa}.arcade-wallet strong{font-size:22px;color:#ff526b;font-variant-numeric:tabular-nums}
+
     .furies-banner { width:100%; margin:0 0 18px; overflow:hidden; border-radius:18px; border:1px solid rgba(212,175,55,.32); box-shadow:0 10px 30px rgba(0,0,0,.22); background:#17130b; }
     .furies-banner img { display:block; width:100%; max-height:230px; object-fit:cover; }
     @media (max-width:600px) { .furies-banner { border-radius:13px; margin-bottom:14px; } .furies-banner img { max-height:150px; } }
@@ -2527,12 +2529,12 @@
         <div class="glass-card mines-card">
           <div class="mines-heading"><div><h2><i class="fas fa-bomb"></i> MINES</h2><p>Find safe tiles, avoid the mines, then cash out your points.</p></div><span class="badge-id">FURIES ARCADE</span></div>
           <div class="mines-stats"><div><small>VIRTUAL BALANCE</small><b id="minesBalance">1,000</b></div><div><small>ROUND WIN</small><b id="minesWin">0</b></div><div><small>MULTIPLIER</small><b id="minesMultiplier">1.00×</b></div><div><small>HEAT STREAK</small><b id="minesStreak">0</b></div></div>
-          <div class="mines-controls"><label>Bet amount <input id="minesBet" type="number" min="10" max="500" step="10" value="100"></label><label>Difficulty <select id="minesCount"><option value="8">Hard • 8 Mines</option><option value="12" selected>Expert • 12 Mines</option><option value="16">Nightmare • 16 Mines</option><option value="20">Insane • 20 Mines</option></select></label></div>
+          <div class="mines-controls"><label>Fixed bet <input id="minesBet" type="number" min="300" max="300" value="300" disabled></label><label>Difficulty <select id="minesCount"><option value="8">Hard • 8 Mines</option><option value="12" selected>Expert • 12 Mines</option><option value="16">Nightmare • 16 Mines</option><option value="20">Insane • 20 Mines</option></select></label></div>
           <div class="mines-warning"><i class="fas fa-triangle-exclamation"></i> Hardcore rules: cash out unlocks after 2 safe tiles. Every successful cash out adds 1 mine to your next round (max 20). One hit ends the run.</div>
           <div class="mines-board" id="minesBoard" aria-label="Mines game board"></div>
           <div class="mines-actions"><button class="mines-btn primary" id="minesStart"><i class="fas fa-play"></i> START ROUND</button><button class="mines-btn" id="minesCashout" disabled><i class="fas fa-coins"></i> CASH OUT</button></div>
           <div class="mines-message" id="minesMessage" aria-live="polite">Set your bet and mine count, then start a round.</div>
-          <p class="mines-note">Mode latihan dengan poin virtual saja. Tidak memakai chip akun, uang asli, atau transaksi server.</p>
+          <p class="mines-note">Taruhan tetap 300 Furies Points per ronde. Jika terkena ranjau, taruhan hangus. Cash Out mengembalikan pembayaran berdasarkan multiplier.</p>
         </div>
       </div>
 
@@ -3139,7 +3141,7 @@
           }
         }
         function reset(){
-          running=false;health=100;score=0;turn=0;diagnosed=false;asleep=false;incisions=0;bleeding=false;fever=false;flu=false;broken=false;shattered=false;heartStopped=false;unsanitary=false;viewBlocked=false;loveStruck=false;labDone=false;antibioticsDone=false;
+          running=false;surgeryRewarded=false;health=100;score=0;turn=0;diagnosed=false;asleep=false;incisions=0;bleeding=false;fever=false;flu=false;broken=false;shattered=false;heartStopped=false;unsanitary=false;viewBlocked=false;loveStruck=false;labDone=false;antibioticsDone=false;
           caseData=cases[Math.floor(Math.random()*cases.length)];
           Object.keys(caseData).forEach(k=>{if(typeof caseData[k]==='boolean'&&k!=='desc')window.__unused=k;});
           fever=!!caseData.fever;flu=!!caseData.flu;unsanitary=!!caseData.unsanitary;broken=!!caseData.broken;shattered=!!caseData.shattered;bleeding=!!caseData.bleeding;heartStopped=!!caseData.heartStopped;loveStruck=!!caseData.loveStruck;
@@ -3149,9 +3151,10 @@
           $('surgStepTitle').textContent='Belum dimulai';$('surgStepHint').textContent='Pilih alat sesuai kondisi pasien.';
           $('surgState').textContent='WAITING';$('surgLog').textContent='Log operasi akan tampil di sini.';render();
         }
+        let surgeryRewarded=false;
         function fail(reason){
           health=Math.max(0,health-18);log('✕ '+reason+' (-18% health).','bad');
-          if(health<=0){running=false;$('surgState').textContent='FAILED';$('surgStepTitle').textContent='Patient Unstable';$('surgStepHint').textContent='Simulasi gagal. Tekan Reset untuk pasien baru.';log('SURGERY FAILED.','bad');}
+          if(health<=0){running=false;$('surgState').textContent='FAILED';$('surgStepTitle').textContent='Patient Unstable';$('surgStepHint').textContent='Simulasi gagal. Tekan Reset untuk pasien baru.';log('SURGERY FAILED.','bad');if(!surgeryRewarded){changeArcadePoints(-25);surgeryRewarded=true;log('−25 Furies Points karena operasi gagal.','bad');}}
           render();
         }
         function useTool(name){
@@ -3209,7 +3212,7 @@
           if(turn%4===0&&running&&!antibioticsDone&&unsanitary){fever=true;log('! Area kotor memicu demam.','bad');}
           const resolved=diagnosed&&!heartStopped&&!fever&&!unsanitary&&!bleeding&&!broken&&!shattered&&!loveStruck&&!viewBlocked&&incisions===0;
           if(resolved){
-            running=false;$('surgState').textContent='SUCCESS';$('surgCondition').textContent='Operasi berhasil!';$('surgStepTitle').textContent='Surgery Completed';$('surgStepHint').textContent='Skor akhir: '+score+' poin.';$('surgInstruction').textContent='Pasien berhasil melewati simulasi.';log('SURGERY SUCCESS — skor '+score+' poin.','good');
+            running=false;$('surgState').textContent='SUCCESS';$('surgCondition').textContent='Operasi berhasil!';$('surgStepTitle').textContent='Surgery Completed';$('surgStepHint').textContent='Skor akhir: '+score+' poin.';$('surgInstruction').textContent='Pasien berhasil melewati simulasi.';if(!surgeryRewarded){changeArcadePoints(100);surgeryRewarded=true;log('+100 Furies Points sebagai hadiah operasi.','good');}log('SURGERY SUCCESS — skor '+score+' poin.','good');
           }else if(running&&health>0){
             $('surgStepTitle').textContent='Turn '+turn+' — '+caseData.name;
             $('surgStepHint').textContent=nextAction();
@@ -3249,21 +3252,21 @@
           bad:{name:'Bad Taste',desc:'Selesaikan konflik diplomatik dan ancaman alien.',seq:['Teleporter Charge','Cyborg Diplomat','Stellar Documents','Gigablaster']},
           rescue:{name:'Ship Rescue',desc:'Temukan dan selamatkan kru kapal lain.',seq:['Tactical Drone','Teleporter Charge','Quadriscanner','Space Meds','Teleporter Charge']}
         };
-        let active=false,step=0,mission=null,hull=100,crew=100,rep=100,miles=0,score=0;
+        let active=false,step=0,mission=null,hull=100,crew=100,rep=100,miles=0,score=0,staStaked=false;
         function log(msg,cls=''){const el=$('staLog');el.innerHTML+='<div class="'+cls+'">'+msg+'</div>';el.scrollTop=el.scrollHeight;}
         function bars(){[['staHull',hull],['staCrew',crew],['staRep',rep]].forEach(([id,v])=>{$(id).textContent=Math.max(0,v)+'%';$(id+'Bar').style.width=Math.max(0,v)+'%';});}
         function render(){bars();$('staTools').querySelectorAll('button').forEach(b=>b.disabled=!active);if(active&&mission){$('staStepTitle').textContent='Step '+(step+1)+' / '+mission.seq.length+' — '+mission.name;$('staStepHint').textContent='Gunakan: '+mission.seq[step]+'. Ikuti urutan misi.';}}
         function reset(){active=false;step=0;mission=null;hull=100;crew=100;rep=100;$('staSector').textContent='ALPHA SECTOR';$('staMissionTitle').textContent='Starship siap berangkat';$('staMissionDesc').textContent='Pilih misi, lalu mulai Star Voyage.';$('staStepTitle').textContent='Menunggu misi';$('staStepHint').textContent='Pilih misi untuk melihat urutan tools.';$('staLog').textContent='Star voyage log akan muncul di sini.';bars();render();}
-        function fail(){active=false;$('staMissionTitle').textContent='Voyage Failed';$('staStepTitle').textContent='Starship harus mundur';$('staStepHint').textContent='Reputation habis. Tekan Reset untuk mencoba lagi.';log('VOYAGE FAILED — kapal gagal menyelesaikan misi.','bad');render();}
+        function fail(){active=false;$('staMissionTitle').textContent='Voyage Failed';$('staStepTitle').textContent='Starship harus mundur';$('staStepHint').textContent='Reputation habis. Tekan Reset untuk mencoba lagi.';if(staStaked){changeArcadePoints(-200);staStaked=false;log('−200 Furies Points: taruhan Startopia hangus.','bad');}log('VOYAGE FAILED — kapal gagal menyelesaikan misi.','bad');render();}
         function useTool(name){
           if(!active||!mission)return;
           const expected=mission.seq[step];
           if(name!==expected){rep=Math.max(0,rep-12);hull=Math.max(1,hull-2);log('✕ Tool salah: '+name+'. Seharusnya '+expected+'. Reputation -12%.','bad');if(rep<=0)fail();else render();return;}
           step++;score+=100;log('✓ '+name+' berhasil digunakan. Step '+step+'/'+mission.seq.length+'.','good');
-          if(step>=mission.seq.length){active=false;miles++;score+=250;hull=Math.max(1,hull-3);crew=Math.max(1,crew-2);$('staMissionTitle').textContent='Voyage Completed!';$('staMissionDesc').textContent='Misi '+mission.name+' berhasil diselesaikan.';$('staStepTitle').textContent='Star Voyage Success';$('staStepHint').textContent='Star Miles: '+miles+' • Total Score: '+score;log('★ VOYAGE SUCCESS — +1 Star Mile, +350 score.','good');render();return;}
+          if(step>=mission.seq.length){active=false;miles++;score+=250;hull=Math.max(1,hull-3);crew=Math.max(1,crew-2);if(staStaked){changeArcadePoints(400);staStaked=false;log('+400 Furies Points hadiah kemenangan (taruhan 200 sudah dibayar).','good');}$('staMissionTitle').textContent='Voyage Completed!';$('staMissionDesc').textContent='Misi '+mission.name+' berhasil diselesaikan.';$('staStepTitle').textContent='Star Voyage Success';$('staStepHint').textContent='Star Miles: '+miles+' • Total Score: '+score;log('★ VOYAGE SUCCESS — +1 Star Mile, +350 score.','good');render();return;}
           if(step%2===0){hull=Math.max(1,hull-2);crew=Math.max(1,crew-1);}render();
         }
-        $('staStart').addEventListener('click',()=>{if(active)return;mission=missions[$('staMissionSelect').value];step=0;active=true;hull=100;crew=100;rep=100;$('staMissionTitle').textContent=mission.name;$('staMissionDesc').textContent=mission.desc;$('staLog').textContent='';log('Star voyage dimulai: '+mission.name+'.','good');render();});
+        $('staStart').addEventListener('click',()=>{if(active)return;if(arcadePoints<200){$('staMissionTitle').textContent='Point tidak cukup';$('staMissionDesc').textContent='Butuh 200 Furies Points untuk memulai Startopia. Mainkan Surgery untuk mengumpulkan Point.';return;}changeArcadePoints(-200);staStaked=true;mission=missions[$('staMissionSelect').value];step=0;active=true;hull=100;crew=100;rep=100;$('staMissionTitle').textContent=mission.name;$('staMissionDesc').textContent=mission.desc;$('staLog').textContent='';log('Star voyage dimulai: '+mission.name+'.','good');render();});
         $('staReset').addEventListener('click',reset);
         $('staTools').innerHTML=Object.keys(sprite).map(n=>'<button class="surg-tool" data-star-tool="'+n+'" title="'+n+'" disabled><img src="https://cdn.growtopiawiki.com/sprites/'+sprite[n]+'.png" alt="'+n+'" loading="lazy"><span>'+n+'</span></button>').join('');
         $('staTools').addEventListener('click',e=>{const b=e.target.closest('button[data-star-tool]');if(b)useTool(b.dataset.starTool);});reset();
@@ -3271,15 +3274,15 @@
       // ========== MINES MINI GAME ==========
       (function initMines(){
         const $=id=>document.getElementById(id);
-        let balance=1000,bet=100,mineSet=new Set(),revealed=new Set(),active=false,roundWin=0,mines=12,streak=0;
+        let bet=300,mineSet=new Set(),revealed=new Set(),active=false,roundWin=0,mines=12,streak=0;
         const board=$('minesBoard'),fmt=n=>Math.floor(n).toLocaleString('en-US');
         function multiplier(){let m=1;for(let i=0;i<revealed.size;i++)m*=((25-i)/(25-mines-i));return revealed.size?m*0.90:1;}
-        function stats(){$('minesBalance').textContent=fmt(balance);$('minesWin').textContent=fmt(roundWin);$('minesMultiplier').textContent=multiplier().toFixed(2)+'×';$('minesStreak').textContent=streak;$('minesCashout').disabled=!active||revealed.size<2;$('minesCashout').textContent=revealed.size<2?'CASH OUT (2 SAFE MIN.)':'CASH OUT';$('minesStart').disabled=active;}
+        function stats(){$('minesBalance').textContent=fmt(arcadePoints);$('minesWin').textContent=fmt(roundWin);$('minesMultiplier').textContent=multiplier().toFixed(2)+'×';$('minesStreak').textContent=streak;$('minesCashout').disabled=!active||revealed.size<2;$('minesCashout').textContent=revealed.size<2?'CASH OUT (2 SAFE MIN.)':'CASH OUT';$('minesStart').disabled=active;}
         function build(){board.innerHTML='';for(let i=0;i<25;i++){const b=document.createElement('button');b.type='button';b.className='mine-tile';b.dataset.tile=i;b.disabled=!active;b.setAttribute('aria-label','Tile '+(i+1));board.appendChild(b);}}
         function revealAll(hit){board.querySelectorAll('.mine-tile').forEach((b,i)=>{if(mineSet.has(i)){b.classList.add('mine');b.innerHTML='<i class="fas fa-bomb"></i>';}else if(revealed.has(i)){b.classList.add('safe');b.innerHTML='<i class="fas fa-gem"></i>';}b.disabled=true;});if(hit!==undefined){const b=board.querySelector('[data-tile="'+hit+'"]');if(b)b.classList.add('hit');}}
         function endRound(msg){active=false;revealAll();$('minesMessage').textContent=msg;stats();}
-        function start(){if(active)return;const amount=Number($('minesBet').value),base=Number($('minesCount').value);if(!Number.isFinite(amount)||amount<10||amount>500||amount>balance){$('minesMessage').textContent='Bet harus 10–500 dan tidak boleh melebihi virtual balance.';return;}bet=Math.floor(amount);mines=Math.min(20,base+Math.min(streak,20-base));balance-=bet;roundWin=0;revealed.clear();mineSet.clear();while(mineSet.size<mines)mineSet.add(Math.floor(Math.random()*25));active=true;build();$('minesMessage').textContent='HARDCORE ACTIVE: '+mines+' ranjau tersembunyi. Cash out baru terbuka setelah 2 tile aman.';stats();}
-        function cashout(auto){if(!active||revealed.size<2)return;const payout=roundWin;balance+=payout;roundWin=0;streak++;endRound((auto?'Semua tile aman terbuka! ':'Cash out berhasil! ')+'Poin virtual: '+fmt(payout)+'. Ronde berikutnya lebih sulit: +1 ranjau.');}
+        function start(){if(active)return;const base=Number($('minesCount').value);if(arcadePoints<300){$('minesMessage').textContent='Point tidak cukup. Butuh 300 Furies Points. Mainkan Surgery untuk mengumpulkan Point.';return;}bet=300;changeArcadePoints(-bet);mines=Math.min(20,base+Math.min(streak,20-base));balance-=bet;roundWin=0;revealed.clear();mineSet.clear();while(mineSet.size<mines)mineSet.add(Math.floor(Math.random()*25));active=true;build();$('minesMessage').textContent='HARDCORE ACTIVE: '+mines+' ranjau tersembunyi. Cash out baru terbuka setelah 2 tile aman.';stats();}
+        function cashout(auto){if(!active||revealed.size<2)return;const payout=roundWin;changeArcadePoints(payout);roundWin=0;streak++;endRound((auto?'Semua tile aman terbuka! ':'Cash out berhasil! ')+'Poin virtual: '+fmt(payout)+'. Ronde berikutnya lebih sulit: +1 ranjau.');}
         function pick(i){if(!active||revealed.has(i))return;if(mineSet.has(i)){roundWin=0;streak=0;active=false;revealAll(i);$('minesMessage').textContent='BOOM! Run berakhir dan Heat Streak kembali ke 0.';stats();return;}revealed.add(i);const b=board.querySelector('[data-tile="'+i+'"]');b.classList.add('safe');b.innerHTML='<i class="fas fa-gem"></i>';b.disabled=true;roundWin=Math.floor(bet*multiplier());if(revealed.size===25-mines){cashout(true);return;}$('minesMessage').textContent=revealed.size===1?'Tile aman pertama. Buka satu tile aman lagi untuk membuka Cash Out.':'Aman! Risiko meningkat setiap tile. Cash out atau lanjutkan.';stats();}
         $('minesStart').addEventListener('click',start);$('minesCashout').addEventListener('click',()=>cashout(false));board.addEventListener('click',e=>{const b=e.target.closest('[data-tile]');if(b)pick(Number(b.dataset.tile));});$('minesBet').addEventListener('change',()=>{const v=Number($('minesBet').value);if(v<10)$('minesBet').value=10;if(v>500)$('minesBet').value=500;});build();stats();
       })();
