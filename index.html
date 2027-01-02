@@ -176,6 +176,10 @@
       transition: all 0.3s ease;
     }
 
+    .furies-banner { width:100%; margin:0 0 18px; overflow:hidden; border-radius:18px; border:1px solid rgba(212,175,55,.32); box-shadow:0 10px 30px rgba(0,0,0,.22); background:#17130b; }
+    .furies-banner img { display:block; width:100%; max-height:230px; object-fit:cover; }
+    @media (max-width:600px) { .furies-banner { border-radius:13px; margin-bottom:14px; } .furies-banner img { max-height:150px; } }
+
     .logo-img:hover {
       transform: scale(0.98);
       box-shadow: 0 0 35px rgba(212, 175, 55, 0.7);
@@ -2117,7 +2121,7 @@
     <!-- TOPBAR -->
     <div class="topbar">
       <div class="topbar-left">
-        <div class="logo-container" id="logoHomeBtn"><img class="logo-img" src="https://github.com/Diablo109-afk/FuriesPS/blob/main/20260515_084619.jpg?raw=true" alt="FuriesPS" />          <span class="brand-text glitch" data-text="FURIESPS">FURIES<span style="color:var(--neon-pink);">PS</span></span>
+        <div class="logo-container" id="logoHomeBtn"><img class="logo-img" src="https://raw.githubusercontent.com/Veexaloraa/FuriesPS-GTPS/main/assets/Logo-furiesps.png" alt="FuriesPS" />          <span class="brand-text glitch" data-text="FURIESPS">FURIES<span style="color:var(--neon-pink);">PS</span></span>
         </div>
       </div>
       <div class="topbar-right">
@@ -2155,6 +2159,7 @@
     <div class="page-container">
       <!-- HOME -->
       <div class="page active" id="page-home">
+        <div class="furies-banner"><img src="https://raw.githubusercontent.com/Veexaloraa/FuriesPS-GTPS/main/assets/Banner-furiesps.png" alt="FuriesPS banner" loading="eager"></div>
         <div class="glass-card" id="dashHeaderCard">
           <div class="dash-header">
             <div class="dash-header-left">
