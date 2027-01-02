@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>FuriesPS · Royal Gold Panel</title>
+  <title>FuriesPS · Dark Crimson Panel</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
@@ -16,16 +16,16 @@
     }
 
     :root {
-      --bg-primary: #100d08;
-      --bg-card: rgba(12, 12, 24, 0.65);
-      --border-glow: rgba(212, 175, 55, 0.25);
-      --neon-cyan: #d4af37;
-      --neon-pink: #f0d27a;
-      --neon-purple: #9a7628;
-      --neon-yellow: #f0d27a;
+      --bg-primary: #09090d;
+      --bg-card: rgba(18, 13, 17, 0.78);
+      --border-glow: rgba(220, 38, 70, 0.28);
+      --neon-cyan: #ef334f;
+      --neon-pink: #ff526b;
+      --neon-purple: #8b1e35;
+      --neon-yellow: #ff7588;
       --text-primary: #eef5ff;
       --text-dim: #8b9bb5;
-      --shadow-glow: 0 0 25px rgba(212, 175, 55, 0.15);
+      --shadow-glow: 0 0 25px rgba(220, 38, 70, 0.18);
       --font-grobold: 'Grobold', 'Arial Black', sans-serif;
     }
 
@@ -2062,32 +2062,38 @@
       }
     }
   
-    /* ROYAL GOLD THEME */
-    body::before, .scanline { display: none !important; }
-    body { background: radial-gradient(ellipse at top, #211a0b 0%, #100d08 48%, #090806 100%); }
-    .glow-orb { opacity: .12; filter: blur(120px); }
-    .orb1 { background: radial-gradient(circle, rgba(212,175,55,.28), transparent 70%); }
-    .orb2 { background: radial-gradient(circle, rgba(154,118,40,.18), transparent 70%); }
-    .orb3 { background: radial-gradient(circle, rgba(240,210,122,.12), transparent 70%); }
-    .topbar { background: rgba(15,12,7,.94); border-bottom: 1px solid rgba(212,175,55,.32); }
-    .glass-card, .metric-box, .cat-box { background: linear-gradient(145deg, rgba(34,27,13,.88), rgba(15,13,9,.94)); border-color: rgba(212,175,55,.18); }
-    .glass-card::before { background: radial-gradient(circle at 30% 40%, rgba(212,175,55,.07), transparent 60%); }
-    .glass-card:hover, .metric-box:hover { border-color: rgba(212,175,55,.48); box-shadow: 0 12px 36px rgba(0,0,0,.48), 0 0 22px rgba(212,175,55,.08); }
-    .brand-text, .dash-header-info h1, .metric-value { background-image: linear-gradient(135deg,#fff4c2,#d4af37 55%,#8e6b1d); }
-    .burger-menu { background: rgba(19,15,8,.98); border-color: rgba(212,175,55,.32); }
-    .burger-nav-item:hover, .burger-nav-item.active { background: rgba(212,175,55,.10); }
-    .badge-id, .status-online { background: rgba(212,175,55,.10); border-color: rgba(212,175,55,.35); }
-    .status-online, .badge-id, .burger-menu-user, .glass-card h2, .metric-box i { color: #e4c66a; }
-    .pulse-dot { background: #d4af37; box-shadow: 0 0 16px #d4af37; }
-    .progress-bar { background: rgba(255,255,255,.07); }
-    .progress-fill.cpu, .progress-fill.ram, .progress-fill.storage { background: linear-gradient(90deg,#80601a,#e4c66a); color: #e4c66a; }
-    .metric-value.cpu, .metric-value.ram, .metric-value.storage { background-image: linear-gradient(135deg,#fff0b0,#c69b32); }
-    .glitch::before, .glitch::after { animation: none; }
-    .glitch::before { color: #a27a24; }
-    .glitch::after { color: #e4c66a; }
-    .burger-btn { background: rgba(212,175,55,.08); border-color: rgba(212,175,55,.3); }
-    .burger-line { background: #d4af37; box-shadow: none; }
-
+    /* DARK CRIMSON THEME — FURIESPS */
+    body::before, .scanline { display:none !important; }
+    body { background:radial-gradient(ellipse at top,#241019 0%,#0d0b10 48%,#07070a 100%); }
+    .glow-orb { opacity:.16; filter:blur(120px); }
+    .orb1 { background:radial-gradient(circle,rgba(220,38,70,.30),transparent 70%); }
+    .orb2 { background:radial-gradient(circle,rgba(139,30,53,.22),transparent 70%); }
+    .orb3 { background:radial-gradient(circle,rgba(255,82,107,.13),transparent 70%); }
+    .topbar { background:rgba(13,10,15,.96); border-bottom:1px solid rgba(220,38,70,.35); }
+    .glass-card,.metric-box,.cat-box { background:linear-gradient(145deg,rgba(35,19,27,.92),rgba(13,12,17,.96)); border-color:rgba(220,38,70,.22); }
+    .glass-card::before { background:radial-gradient(circle at 30% 40%,rgba(220,38,70,.09),transparent 60%); }
+    .glass-card:hover,.metric-box:hover { border-color:rgba(239,51,79,.55); box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 22px rgba(220,38,70,.10); }
+    .brand-text,.dash-header-info h1,.metric-value { background-image:linear-gradient(135deg,#ffe4e9,#ef334f 55%,#8b1e35); }
+    .burger-menu { background:rgba(16,11,16,.99); border-color:rgba(220,38,70,.35); }
+    .burger-nav-item:hover,.burger-nav-item.active { background:rgba(220,38,70,.13); }
+    .badge-id,.status-online { background:rgba(220,38,70,.11); border-color:rgba(220,38,70,.38); }
+    .status-online,.badge-id,.burger-menu-user,.glass-card h2,.metric-box i { color:#ff7185; }
+    .pulse-dot { background:#ef334f; box-shadow:0 0 16px #ef334f; }
+    .progress-bar { background:rgba(255,255,255,.07); }
+    .progress-fill.cpu,.progress-fill.ram,.progress-fill.storage { background:linear-gradient(90deg,#8b1e35,#ef334f); color:#ff7185; }
+    .metric-value.cpu,.metric-value.ram,.metric-value.storage { background-image:linear-gradient(135deg,#ffd9e0,#ef334f); }
+    .glitch::before,.glitch::after { animation:none; }
+    .glitch::before { color:#8b1e35; }
+    .glitch::after { color:#ff7185; }
+    .burger-btn { background:rgba(220,38,70,.10); border-color:rgba(220,38,70,.38); }
+    .burger-line { background:#ef334f; box-shadow:0 0 8px rgba(239,51,79,.35); }
+    .furies-banner { border-color:rgba(220,38,70,.38); background:#130b10; }
+    .surg-patient { background:linear-gradient(145deg,rgba(39,18,27,.94),rgba(12,10,16,.97)); border-color:rgba(220,38,70,.24); }
+    .surg-vital b { color:#ff7185; }
+    .surg-meter span { background:linear-gradient(90deg,#8b1e35,#ef334f); }
+    .surg-tool { border-color:rgba(220,38,70,.28); background:rgba(220,38,70,.07); }
+    .surg-mainbtn { background:linear-gradient(135deg,#9f203c,#ef334f); color:#fff; }
+    .surg-mainbtn.secondary { background:rgba(255,255,255,.06); color:var(--text-primary); border:1px solid rgba(255,255,255,.13); }
 
     /* SURGERY SIMULATOR */
     .surg-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px;position:relative;z-index:2}
