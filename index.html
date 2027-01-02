@@ -3234,6 +3234,16 @@
         reset();
       })();
 
+      // ========== FURIES ARCADE POINT WALLET ==========
+      // Persisted on this browser/device. The dashboard currently has no player login/account system.
+      const ARCADE_POINTS_KEY='furies_arcade_points_v1';
+      let arcadePoints=Math.max(0,Number(localStorage.getItem(ARCADE_POINTS_KEY))||0);
+      function saveArcadePoints(){localStorage.setItem(ARCADE_POINTS_KEY,String(Math.floor(arcadePoints)));document.querySelectorAll('[data-arcade-points]').forEach(el=>el.textContent=arcadePoints.toLocaleString('en-US'));}
+      function changeArcadePoints(delta){arcadePoints=Math.max(0,Math.floor(arcadePoints+delta));saveArcadePoints();return arcadePoints;}
+      function addArcadeWallet(pageId){const page=document.getElementById(pageId);if(!page||page.querySelector('.arcade-wallet'))return;const card=document.createElement('div');card.className='arcade-wallet';card.innerHTML='<span><i class="fas fa-coins"></i> FURIES POINTS</span><strong data-arcade-points>0</strong>';page.querySelector('.glass-card')?.prepend(card);saveArcadePoints();}
+      ['page-surgery','page-startopia','page-mines'].forEach(addArcadeWallet);
+      saveArcadePoints();
+
       // ========== STARTOPIA TRAINING SIMULATOR ==========
       (function initStartopia(){
         const $=id=>document.getElementById(id);
