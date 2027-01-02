@@ -175,6 +175,29 @@
       object-fit: cover;
       transition: all 0.3s ease;
     }
+    .mines-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+    .mines-heading p{font-size:12px;color:var(--text-dim)}
+    .mines-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;position:relative;z-index:2}
+    .mines-stats>div{padding:13px 8px;text-align:center;border:1px solid rgba(220,38,70,.25);border-radius:12px;background:rgba(220,38,70,.06)}
+    .mines-stats small{display:block;color:var(--text-dim);font-size:9px;letter-spacing:.8px}
+    .mines-stats b{display:block;color:#ff526b;font-size:20px;margin-top:5px}
+    .mines-controls{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;position:relative;z-index:2}
+    .mines-controls label{display:flex;flex:1;min-width:130px;flex-direction:column;gap:6px;color:var(--text-dim);font-size:11px}
+    .mines-controls input,.mines-controls select{width:100%;padding:11px;border:1px solid rgba(220,38,70,.3);border-radius:9px;background:#171218;color:#fff;font:inherit}
+    .mines-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:460px;margin:18px auto;position:relative;z-index:2}
+    .mine-tile{aspect-ratio:1;border:1px solid rgba(255,82,107,.35);border-radius:10px;background:linear-gradient(145deg,#30202a,#171218);color:#ff526b;font-size:clamp(17px,4vw,25px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 8px #0006;cursor:pointer;transition:transform .12s,border-color .12s}
+    .mine-tile:not(:disabled):active{transform:scale(.94)}
+    .mine-tile.safe{background:linear-gradient(145deg,#183b32,#10251f);border-color:#35c995;color:#61e6b5}
+    .mine-tile.mine{background:linear-gradient(145deg,#5b1726,#260b13);border-color:#ff526b;color:#ff8294}
+    .mine-tile.hit{outline:2px solid #fff;outline-offset:1px}
+    .mines-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+    .mines-btn{padding:12px 18px;border:1px solid rgba(255,82,107,.5);border-radius:10px;background:#21151b;color:#fff;font-weight:800;cursor:pointer}
+    .mines-btn.primary{background:linear-gradient(135deg,#b51f3b,#641326);box-shadow:0 5px 18px #dc264633}
+    .mines-btn:disabled{opacity:.4;cursor:not-allowed}
+    .mines-message{margin-top:14px;text-align:center;color:#ff9aaa;font-weight:600;min-height:22px;position:relative;z-index:2}
+    .mines-note{margin-top:10px;text-align:center;color:var(--text-dim);font-size:10px;position:relative;z-index:2}
+    @media(max-width:480px){.mines-board{gap:5px}.mine-tile{border-radius:7px}.mines-stats b{font-size:16px}}
+
 
     .furies-banner { width:100%; margin:0 0 18px; overflow:hidden; border-radius:18px; border:1px solid rgba(212,175,55,.32); box-shadow:0 10px 30px rgba(0,0,0,.22); background:#17130b; }
     .furies-banner img { display:block; width:100%; max-height:230px; object-fit:cover; }
@@ -2157,7 +2180,8 @@
         <div id="miniGamesSubmenu" class="mini-games-submenu">
           <div class="burger-nav-item mini-game-child" id="nav-surgery" onclick="navTo('surgery')"><span class="nav-icon"><i class="fas fa-user-md"></i></span><span>Surgery</span></div>
           <div class="burger-nav-item mini-game-child" id="nav-startopia" onclick="navTo('startopia')"><span class="nav-icon"><i class="fas fa-rocket"></i></span><span>Startopia</span></div>
-        </div>
+                  <div class="burger-nav-item mini-game-child" id="nav-mines" onclick="navTo('mines')"><span class="nav-icon"><i class="fas fa-bomb"></i></span><span>Mines</span></div>
+         </div>
         <div class="burger-nav-item" id="nav-community" onclick="navTo('community')"><span class="nav-icon"><i class="fas fa-users"></i></span><span>Community</span></div>
       </div>
     </div>
@@ -2497,8 +2521,20 @@
           <div style="margin-top:14px;font-size:11px;color:var(--text-dim)">Catatan: urutan prosedur merupakan mode latihan sederhana untuk dashboard, bukan replika penuh mekanik atau instruksi medis nyata. Sprite item: Growtopia Wiki.</div>
         </div>
       </div>
+      <!-- MINES MINI GAME -->
+      <div class="page" id="page-mines">
+        <div class="glass-card mines-card">
+          <div class="mines-heading"><div><h2><i class="fas fa-bomb"></i> MINES</h2><p>Find safe tiles, avoid the mines, then cash out your points.</p></div><span class="badge-id">FURIES ARCADE</span></div>
+          <div class="mines-stats"><div><small>VIRTUAL BALANCE</small><b id="minesBalance">1,000</b></div><div><small>ROUND WIN</small><b id="minesWin">0</b></div><div><small>MULTIPLIER</small><b id="minesMultiplier">1.00×</b></div></div>
+          <div class="mines-controls"><label>Bet amount <input id="minesBet" type="number" min="10" max="500" step="10" value="100"></label><label>Mines <select id="minesCount"><option value="3">3 Mines</option><option value="5">5 Mines</option><option value="8">8 Mines</option><option value="10">10 Mines</option><option value="15">15 Mines</option></select></label></div>
+          <div class="mines-board" id="minesBoard" aria-label="Mines game board"></div>
+          <div class="mines-actions"><button class="mines-btn primary" id="minesStart"><i class="fas fa-play"></i> START ROUND</button><button class="mines-btn" id="minesCashout" disabled><i class="fas fa-coins"></i> CASH OUT</button></div>
+          <div class="mines-message" id="minesMessage" aria-live="polite">Set your bet and mine count, then start a round.</div>
+          <p class="mines-note">Mode latihan dengan poin virtual saja. Tidak memakai chip akun, uang asli, atau transaksi server.</p>
+        </div>
+      </div>
 
-      <!-- COMMUNITY -->
+      <!-- STARTOPIA SIMULATOR -->
       <div class="page" id="page-startopia">
         <div class="glass-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
@@ -2704,7 +2740,7 @@
 
       window.copyText = function(text) { copyToClipboard(text, 'Config'); };
 
-      const allPages = ['home', 'info', 'host', 'howtoplay', 'search', 'tools', 'surgery', 'startopia', 'community'];
+      const allPages = ['home', 'info', 'host', 'howtoplay', 'search', 'tools', 'surgery', 'startopia', 'mines', 'community'];
       const navMap = {
         home: 'nav-home',
         info: 'nav-info',
@@ -2714,6 +2750,7 @@
         tools: 'nav-tools',
         surgery: 'nav-surgery',
         startopia: 'nav-startopia',
+        mines: 'nav-mines',
         community: 'nav-community'
       };
 
@@ -2733,7 +2770,7 @@
         const miniParent=document.getElementById('nav-minigames');
         const miniSub=document.getElementById('miniGamesSubmenu');
         const miniArrow=document.getElementById('miniGamesChevron');
-        const inMiniGame=(p==='surgery'||p==='startopia');
+        const inMiniGame=(p==='surgery'||p==='startopia'||p==='mines');
         miniParent?.classList.toggle('active',inMiniGame);
         if(inMiniGame){miniSub?.classList.add('open');if(miniArrow)miniArrow.style.transform='rotate(180deg)';}
         for (const [k, id] of Object.entries(navMap)) {
@@ -3228,6 +3265,21 @@
         $('staReset').addEventListener('click',reset);
         $('staTools').innerHTML=Object.keys(sprite).map(n=>'<button class="surg-tool" data-star-tool="'+n+'" title="'+n+'" disabled><img src="https://cdn.growtopiawiki.com/sprites/'+sprite[n]+'.png" alt="'+n+'" loading="lazy"><span>'+n+'</span></button>').join('');
         $('staTools').addEventListener('click',e=>{const b=e.target.closest('button[data-star-tool]');if(b)useTool(b.dataset.starTool);});reset();
+      })();
+      // ========== MINES MINI GAME ==========
+      (function initMines(){
+        const $=id=>document.getElementById(id);
+        let balance=1000,bet=100,mineSet=new Set(),revealed=new Set(),active=false,roundWin=0,mines=3;
+        const board=$('minesBoard'),fmt=n=>Math.floor(n).toLocaleString('en-US');
+        function multiplier(){let m=1;for(let i=0;i<revealed.size;i++)m*=((25-i)/(25-mines-i));return revealed.size?m*0.96:1;}
+        function stats(){$('minesBalance').textContent=fmt(balance);$('minesWin').textContent=fmt(roundWin);$('minesMultiplier').textContent=multiplier().toFixed(2)+'×';$('minesCashout').disabled=!active||revealed.size===0;$('minesStart').disabled=active;}
+        function build(){board.innerHTML='';for(let i=0;i<25;i++){const b=document.createElement('button');b.type='button';b.className='mine-tile';b.dataset.tile=i;b.disabled=!active;b.setAttribute('aria-label','Tile '+(i+1));board.appendChild(b);}}
+        function revealAll(hit){board.querySelectorAll('.mine-tile').forEach((b,i)=>{if(mineSet.has(i)){b.classList.add('mine');b.innerHTML='<i class="fas fa-bomb"></i>';}else if(revealed.has(i)){b.classList.add('safe');b.innerHTML='<i class="fas fa-gem"></i>';}b.disabled=true;});if(hit!==undefined){const b=board.querySelector('[data-tile="'+hit+'"]');if(b)b.classList.add('hit');}}
+        function endRound(msg){active=false;revealAll();$('minesMessage').textContent=msg;stats();}
+        function start(){if(active)return;const amount=Number($('minesBet').value),count=Number($('minesCount').value);if(!Number.isFinite(amount)||amount<10||amount>500||amount>balance){$('minesMessage').textContent='Bet harus 10–500 dan tidak boleh melebihi virtual balance.';return;}bet=Math.floor(amount);mines=count;balance-=bet;roundWin=0;revealed.clear();mineSet.clear();while(mineSet.size<mines)mineSet.add(Math.floor(Math.random()*25));active=true;build();$('minesMessage').textContent='Round berjalan. Pilih tile yang menurutmu aman!';stats();}
+        function cashout(auto){if(!active||!revealed.size)return;const payout=roundWin;balance+=payout;roundWin=0;endRound((auto?'Semua tile aman terbuka! ':'Berhasil cash out! ')+'Poin virtual diterima: '+fmt(payout)+'.');}
+        function pick(i){if(!active||revealed.has(i))return;if(mineSet.has(i)){roundWin=0;active=false;revealAll(i);$('minesMessage').textContent='BOOM! Kamu terkena mine. Bet virtual hilang; mulai ronde baru.';stats();return;}revealed.add(i);const b=board.querySelector('[data-tile="'+i+'"]');b.classList.add('safe');b.innerHTML='<i class="fas fa-gem"></i>';b.disabled=true;roundWin=Math.floor(bet*multiplier());if(revealed.size===25-mines){cashout(true);return;}$('minesMessage').textContent='Aman! Cash out sekarang atau buka tile lain.';stats();}
+        $('minesStart').addEventListener('click',start);$('minesCashout').addEventListener('click',()=>cashout(false));board.addEventListener('click',e=>{const b=e.target.closest('[data-tile]');if(b)pick(Number(b.dataset.tile));});$('minesBet').addEventListener('change',()=>{const v=Number($('minesBet').value);if(v<10)$('minesBet').value=10;if(v>500)$('minesBet').value=500;});build();stats();
       })();
 
       // ========== INIT ==========
